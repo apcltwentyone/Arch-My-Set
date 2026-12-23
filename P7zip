@@ -1,0 +1,35 @@
+7z                         Show help
+7z i                       Show supported formats
+man 7z                     Open manual
+7z a a.7z file1 file2      Archive multiple files
+7z a a.7z dir/             Archive a directory
+7z a -tzip a.zip dir/      Create ZIP archive
+7z a -ttar a.tar dir/      Create TAR archive
+7z a -mx=9 a.7z dir/       Maximum compression
+7z a -mx=0 a.7z dir/       Store without compression
+7z a -mmt=4 a.7z dir/      Use 4 threads
+7z a -p a.7z dir/          Set password
+7z a -p -mhe=on a.7z dir/  Encrypt data and filenames
+7z a -v100m a.7z dir/      Split into 100MB parts
+7z a -sfx a.exe dir/       Create self-extracting archive
+7z a -r a.7z '*.c'         Add C files recursively
+7z a a.7z dir/ -xr'!*.o'   Exclude object files
+7z a -sdel a.7z file1      Delete source after archiving
+7z l a.7z                  List contents
+7z l -slt a.7z             List detailed info
+7z t a.7z                  Test archive integrity
+7z x a.7z                  Extract with full paths
+7z x a.7z -oout/           Extract to out/
+7z e a.7z                  Extract without folders
+7z x a.7z file1            Extract one file
+7z x a.7z.001              Extract split archive
+7z x -y a.7z               Yes to all prompts
+7z x -aoa a.7z             Overwrite existing files
+7z x -aos a.7z             Skip existing files
+7z x -aou a.7z             Auto-rename extracted files
+7z u a.7z dir/             Update archive
+7z d a.7z file1            Delete from archive
+7z rn a.7z old new         Rename inside archive
+7z h file1                 Calculate CRC32 hash
+7z h -scrcSHA256 file1     Calculate SHA-256 hash
+7z b                       Run benchmark
