@@ -1,0 +1,70 @@
+tmux                               Start new session
+tmux new -s NAME                   Create named session
+tmux new -s NAME -d                Create detached session
+tmux ls                            List sessions
+tmux attach                        Attach to last session
+tmux attach -t NAME                Attach to named session
+tmux detach                        Detach from session
+tmux switch -t NAME                Switch session
+tmux rename-session -t OLD NEW     Rename session
+tmux kill-session -t NAME          Kill named session
+tmux kill-session -a               Kill other sessions
+tmux kill-server                   Kill tmux server
+tmux new-window -n NAME            Create named window
+tmux list-windows                  List windows
+tmux select-window -t 1            Go to window 1
+tmux rename-window NAME            Rename window
+tmux next-window                   Next window
+tmux previous-window               Previous window
+tmux kill-window -t 1              Kill window 1
+tmux split-window -h               Split left and right
+tmux split-window -v               Split top and bottom
+tmux list-panes                    List panes
+tmux select-pane -L                Focus left pane
+tmux select-pane -R                Focus right pane
+tmux select-pane -U                Focus upper pane
+tmux select-pane -D                Focus lower pane
+tmux resize-pane -L 5              Resize left by 5
+tmux resize-pane -R 5              Resize right by 5
+tmux resize-pane -U 5              Resize up by 5
+tmux resize-pane -D 5              Resize down by 5
+tmux swap-pane -U                  Swap with previous pane
+tmux swap-pane -D                  Swap with next pane
+tmux break-pane                    Move pane to new window
+tmux join-pane -s 2 -t 1           Move window 2 into window 1
+tmux kill-pane                     Close pane
+tmux send-keys -t NAME "ls" Enter  Send command to session
+tmux capture-pane -p               Print pane contents
+tmux list-keys                     List key bindings
+tmux list-commands                 List commands
+tmux show-options -g               Show global options
+tmux set -g mouse on               Enable mouse
+tmux source-file ~/.tmux.conf      Reload config
+tmux -V                            Show version
+man tmux                           Open manual
+Ctrl+b d                           Detach
+Ctrl+b s                           Choose session
+Ctrl+b $                           Rename session
+Ctrl+b c                           New window
+Ctrl+b ,                           Rename window
+Ctrl+b w                           Choose window
+Ctrl+b n                           Next window
+Ctrl+b p                           Previous window
+Ctrl+b 0                           Go to window 0
+Ctrl+b &                           Kill window
+Ctrl+b %                           Split left and right
+Ctrl+b "                           Split top and bottom
+Ctrl+b o                           Next pane
+Ctrl+b ;                           Last active pane
+Ctrl+b q                           Show pane numbers
+Ctrl+b z                           Zoom pane
+Ctrl+b x                           Kill pane
+Ctrl+b !                           Move pane to new window
+Ctrl+b {                           Swap with previous pane
+Ctrl+b }                           Swap with next pane
+Ctrl+b Space                       Cycle layouts
+Ctrl+b [                           Copy mode
+Ctrl+b ]                           Paste buffer
+Ctrl+b :                           Command prompt
+Ctrl+b ?                           List key bindings
+Ctrl+b t                           Show clock
