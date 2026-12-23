@@ -1,0 +1,30 @@
+aa-enabled                                          Check if AppArmor is enabled
+sudo aa-status                                      Show profiles and processes
+sudo apparmor_status                                Show status
+cat /sys/kernel/security/lsm                        List active security modules
+man apparmor                                        Open manual
+sudo systemctl status apparmor                      Show service status
+sudo systemctl enable --now apparmor                Enable and start service
+sudo systemctl reload apparmor                      Reload profiles
+sudo systemctl stop apparmor                        Stop service, keep profiles
+sudo aa-enforce /etc/apparmor.d/PROFILE             Set enforce mode
+sudo aa-complain /etc/apparmor.d/PROFILE            Set complain mode
+sudo aa-audit /etc/apparmor.d/PROFILE               Set audit mode
+sudo aa-disable /etc/apparmor.d/PROFILE             Disable profile
+sudo apparmor_parser -a /etc/apparmor.d/PROFILE     Load profile
+sudo apparmor_parser -r /etc/apparmor.d/PROFILE     Replace profile
+sudo apparmor_parser -R /etc/apparmor.d/PROFILE     Unload profile
+sudo apparmor_parser -Q /etc/apparmor.d/PROFILE     Check syntax only
+sudo aa-genprof /usr/bin/PROGRAM                    Create profile interactively
+sudo aa-autodep /usr/bin/PROGRAM                    Create basic profile
+sudo aa-logprof                                     Update profiles from logs
+sudo aa-cleanprof /etc/apparmor.d/PROFILE           Clean up profile
+sudo aa-mergeprof FILE                              Merge profile changes
+sudo aa-unconfined                                  List unconfined network processes
+sudo aa-exec -p PROFILE COMMAND                     Run command under profile
+aa-notify -s 1 -v                                   Show denials from last day
+aa-decode HEX                                       Decode hex log values
+aa-features-abi -x                                  Show kernel feature ABI
+sudo aa-remove-unknown                              Unload profiles not on disk
+sudo aa-teardown                                    Unload all profiles
+sudo journalctl -k -g apparmor                      Search kernel logs
