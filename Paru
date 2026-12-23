@@ -1,0 +1,39 @@
+paru                        Update all packages
+paru NAME                   Search and install
+paru -h                     Show help
+paru --version              Show version
+man paru                    Open manual
+paru -S PKG                 Install package
+paru -Syu                   Update repo and AUR
+paru -Sua                   Update AUR only
+paru -Syu --devel           Also update git packages
+paru -Ss NAME               Search packages
+paru -Si PKG                Show package info
+paru -Qs NAME               Search installed packages
+paru -Qi PKG                Show installed info
+paru -Ql PKG                List package files
+paru -Qo /path/file         Find file owner
+paru -Qu                    List available updates
+paru -Qua                   List AUR updates
+paru -Qm                    List foreign packages
+paru -Qe                    List explicitly installed
+paru -Qdt                   List orphan packages
+paru -R PKG                 Remove package
+paru -Rns PKG               Remove with deps and config
+paru -c                     Remove unneeded deps
+paru -Sc                    Clean old cache
+paru -Scc                   Clean all cache
+paru -G PKG                 Download PKGBUILD
+paru -Gp PKG                Print PKGBUILD
+paru -Gc PKG                Show AUR comments
+paru -B .                   Build local PKGBUILD
+paru -Bi .                  Build and install
+paru -U file.pkg.tar.zst    Install package file
+paru -Pw                    Show Arch news
+paru -Ps                    Show package statistics
+paru -Fy                    Update file database
+paru -F filename            Find package providing file
+paru -D --asexplicit PKG    Mark as explicit
+paru -D --asdeps PKG        Mark as dependency
+paru --gendb                Generate devel database
+paru -S --needed PKG        Skip up-to-date packages
