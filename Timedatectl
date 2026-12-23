@@ -1,0 +1,31 @@
+timedatectl                                          Show current time status
+timedatectl status                                   Show time status
+timedatectl show                                     Show properties as KEY=VALUE
+timedatectl show -a                                  Show all properties
+timedatectl show -p Timezone                         Show selected property
+timedatectl show -p Timezone --value                 Show value only
+timedatectl list-timezones                           List all time zones
+timedatectl list-timezones | grep Asia               Search Asian time zones
+timedatectl set-timezone Asia/Bangkok                Set time zone to Bangkok
+timedatectl set-timezone UTC                         Set time zone to UTC
+timedatectl set-ntp true                             Enable time sync
+timedatectl set-ntp false                            Disable time sync
+timedatectl set-time "2026-12-24 02:48:00"           Set date and time
+timedatectl set-time "2026-12-24"                    Set date only
+timedatectl set-time "02:48:00"                      Set time only
+timedatectl set-local-rtc 0                          Keep RTC in UTC
+timedatectl set-local-rtc 1                          Keep RTC in local time
+timedatectl set-local-rtc 1 --adjust-system-clock    Set system clock from RTC
+timedatectl timesync-status                          Show NTP sync status
+timedatectl timesync-status --monitor                Monitor NTP sync status
+timedatectl show-timesync                            Show timesyncd properties
+timedatectl show-timesync -a                         Show all timesyncd properties
+timedatectl ntp-servers IFACE SERVER                 Set interface NTP server
+timedatectl revert IFACE                             Revert interface NTP settings
+timedatectl -H user@host status                      Check remote host over SSH
+timedatectl -M NAME status                           Check local container
+timedatectl --no-pager list-timezones                Print without pager
+timedatectl --no-ask-password set-ntp true           Skip password prompt
+timedatectl -h                                       Show help
+timedatectl --version                                Show version
+man timedatectl                                      Open manual
