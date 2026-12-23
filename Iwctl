@@ -1,0 +1,47 @@
+iwctl                                              Start interactive shell
+help                                               Show help
+version                                            Show version
+device list                                        List devices
+device wlan0 show                                  Show device info
+device wlan0 set-property Powered on               Power on device
+device wlan0 set-property Mode station             Set station mode
+adapter list                                       List adapters
+adapter phy0 show                                  Show adapter info
+adapter phy0 set-property Powered on               Power on adapter
+station list                                       List stations
+station wlan0 scan                                 Scan for networks
+station wlan0 get-networks                         List networks
+station wlan0 get-hidden-access-points             List hidden APs
+station wlan0 get-bsses "SSID"                     List BSSIDs for network
+station wlan0 connect "SSID"                       Connect to network
+station wlan0 connect-hidden "SSID"                Connect to hidden network
+station wlan0 show                                 Show connection status
+station wlan0 disconnect                           Disconnect
+known-networks list                                List saved networks
+known-networks "SSID" show                         Show saved network
+known-networks "SSID" set-property AutoConnect no  Disable auto-connect
+known-networks "SSID" forget                       Forget network
+wsc list                                           List WPS devices
+wsc wlan0 push-button                              Connect via WPS button
+wsc wlan0 start-pin                                Connect with generated PIN
+wsc wlan0 start-user-pin 12345670                  Connect with given PIN
+wsc wlan0 cancel                                   Cancel WPS
+device wlan0 set-property Mode ap                  Set access point mode
+ap list                                            List AP devices
+ap wlan0 start "SSID" "PASSWORD"                   Start hotspot
+ap wlan0 start-profile "SSID"                      Start saved AP profile
+ap wlan0 show                                      Show AP status
+ap wlan0 scan                                      Scan in AP mode
+ap wlan0 get-networks                              List scanned networks
+ap wlan0 stop                                      Stop hotspot
+device wlan0 set-property Mode ad-hoc              Set ad-hoc mode
+ad-hoc list                                        List ad-hoc devices
+ad-hoc wlan0 start "SSID" "PASSWORD"               Start secured ad-hoc
+ad-hoc wlan0 start_open "SSID"                     Start open ad-hoc
+ad-hoc wlan0 stop                                  Stop ad-hoc
+device wlan0 set-property Mode station             Return to station mode
+dpp list                                           List DPP devices
+dpp wlan0 start-enrollee                           Join via QR code
+dpp wlan0 start-configurator                       Share network via QR code
+dpp wlan0 show                                     Show DPP status
+dpp wlan0 stop                                     Stop DPP
