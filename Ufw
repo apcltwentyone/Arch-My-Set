@@ -1,0 +1,45 @@
+sudo ufw help                                          Show help
+sudo ufw version                                       Show version
+man ufw                                                Open manual
+sudo ufw enable                                        Enable firewall (may cut SSH)
+sudo ufw disable                                       Disable firewall
+sudo ufw reload                                        Reload rules
+sudo ufw reset                                         Reset to defaults
+sudo ufw status                                        Show status
+sudo ufw status verbose                                Show detailed status
+sudo ufw status numbered                               Show rule numbers
+sudo ufw default deny incoming                         Block incoming by default
+sudo ufw default allow outgoing                        Allow outgoing by default
+sudo ufw default deny routed                           Block forwarded traffic
+sudo ufw allow 22                                      Allow port 22
+sudo ufw allow 80/tcp                                  Allow TCP port 80
+sudo ufw allow 53/udp                                  Allow UDP port 53
+sudo ufw allow 6000:6007/tcp                           Allow port range
+sudo ufw allow ssh                                     Allow SSH service
+sudo ufw deny 23                                       Deny port 23
+sudo ufw reject 25                                     Reject port 25
+sudo ufw limit ssh                                     Rate limit SSH
+sudo ufw allow from 192.168.1.10                       Allow one IP
+sudo ufw allow from 192.168.1.0/24                     Allow a subnet
+sudo ufw allow from 192.168.1.10 to any port 22        Allow IP to port
+sudo ufw deny from 203.0.113.5                         Block an IP
+sudo ufw allow in on eth0 to any port 80               Allow on interface
+sudo ufw deny out 25                                   Block outgoing port
+sudo ufw route allow in on wg0 out on eth0             Allow forwarding
+sudo ufw insert 1 deny from 203.0.113.5                Insert rule at top
+sudo ufw prepend deny from 203.0.113.6                 Add rule first
+sudo ufw delete 1                                      Delete rule by number
+sudo ufw delete allow 80/tcp                           Delete matching rule
+sudo ufw --dry-run allow 80                            Preview changes
+sudo ufw allow 80 comment 'web'                        Add rule with comment
+sudo ufw app list                                      List app profiles
+sudo ufw app info NAME                                 Show app profile
+sudo ufw allow NAME                                    Allow an app
+sudo ufw app update NAME                               Update app profile
+sudo ufw logging on                                    Enable logging
+sudo ufw logging off                                   Disable logging
+sudo ufw logging medium                                Set log level
+sudo ufw show raw                                      Show raw firewall rules
+sudo ufw show added                                    Show user rules
+sudo ufw show listening                                Show listening ports
+sudo systemctl enable --now ufw                        Start at boot
