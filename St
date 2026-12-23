@@ -1,0 +1,27 @@
+st                                     Open terminal
+st -v                                  Show version
+st -a                                  Disable alternate screen
+st -i                                  Fix window position
+st -c CLASS                            Set window class
+st -n NAME                             Set window name
+st -t TITLE                            Set window title
+st -T TITLE                            Set window title
+st -f "monospace:size=14"              Set font
+st -g 100x30                           Set size in columns and rows
+st -o log.txt                          Log output to file
+st -w WINDOWID                         Embed into a window
+st -e nvim                             Run a command
+st -l /dev/ttyUSB0 115200              Open serial line
+Ctrl+Shift+c                           Copy to clipboard
+Ctrl+Shift+v                           Paste clipboard
+Ctrl+Shift+y                           Paste selection
+Shift+Insert                           Paste selection
+Ctrl+Shift+PageUp                      Zoom in
+Ctrl+Shift+PageDown                    Zoom out
+Ctrl+Shift+Home                        Reset zoom
+Ctrl+Shift+Num_Lock                    Toggle numlock mode
+Ctrl+Print                             Toggle output logging
+Shift+Print                            Dump screen to output
+Print                                  Dump selection to output
+Break                                  Send break signal
+man st                                 Open manual
