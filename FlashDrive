@@ -1,0 +1,48 @@
+lsblk -f                                                 List filesystems and labels
+lsblk -o NAME,SIZE,MODEL,TRAN,MOUNTPOINTS                Identify USB drives
+sudo blkid                                               Show UUIDs and types
+sudo dmesg -w                                            Watch device events
+udisksctl mount -b /dev/sdX1                             Mount as user
+udisksctl unmount -b /dev/sdX1                           Unmount as user
+udisksctl power-off -b /dev/sdX                          Safely remove drive
+sudo mount /dev/sdX1 /mnt                                Mount manually
+sudo umount /mnt                                         Unmount manually
+sync                                                     Flush write cache
+sudo fdisk /dev/sdX                                      Edit partitions interactively
+sudo wipefs -a /dev/sdX                                  Erase filesystem signatures
+sudo parted /dev/sdX mklabel gpt                         Create GPT table
+sudo parted /dev/sdX mklabel msdos                       Create MBR table
+sudo parted /dev/sdX mkpart primary 1MiB 100%            Create full partition
+sudo dd if=/dev/zero of=/dev/sdX bs=4M status=progress   Zero whole drive
+sudo dd if=FILE.iso of=/dev/sdX bs=4M status=progress conv=fsync  Write bootable ISO
+sudo mkfs.exfat -L LABEL /dev/sdX1                       Format as exFAT
+sudo mkfs.exfat -f /dev/sdX1                             Full format exFAT
+sudo mkfs.exfat -c 128K /dev/sdX1                        Set exFAT cluster size
+sudo fsck.exfat -n /dev/sdX1                             Check exFAT only
+sudo fsck.exfat -y /dev/sdX1                             Repair exFAT automatically
+sudo exfatlabel /dev/sdX1                                Show exFAT label
+sudo exfatlabel /dev/sdX1 LABEL                          Set exFAT label
+sudo exfatlabel -i /dev/sdX1                             Show exFAT serial
+sudo tune.exfat -l /dev/sdX1                             Print exFAT label
+sudo dump.exfat /dev/sdX1                                Show exFAT details
+sudo mount -t ntfs-3g /dev/sdX1 /mnt                     Mount NTFS
+sudo mkfs.ntfs -f -L LABEL /dev/sdX1                     Quick format NTFS
+sudo ntfsfix -n /dev/sdX1                                Test NTFS without writing
+sudo ntfsfix -d /dev/sdX1                                Fix and clear dirty
+sudo ntfslabel /dev/sdX1                                 Show NTFS label
+sudo ntfslabel /dev/sdX1 LABEL                           Set NTFS label
+sudo ntfsinfo -m /dev/sdX1                               Show NTFS info
+sudo ntfsresize -i /dev/sdX1                             Show resize limits
+sudo ntfsresize -n -s 16G /dev/sdX1                      Test NTFS resize
+sudo ntfsresize -s 16G /dev/sdX1                         Resize NTFS filesystem only
+sudo ntfsclone --save-image -o FILE.img /dev/sdX1        Back up NTFS
+sudo ntfsclone --restore-image -O /dev/sdX1 FILE.img     Restore NTFS
+sudo ntfsundelete /dev/sdX1                              Scan deleted files
+sudo ntfsundelete /dev/sdX1 -u -m '*.jpg' -d DIR         Recover deleted files
+sudo mkfs.fat -F 32 -n LABEL /dev/sdX1                   Format as FAT32
+sudo fsck.fat -n /dev/sdX1                               Check FAT only
+sudo fsck.fat -a /dev/sdX1                               Repair FAT automatically
+sudo fsck.fat -r /dev/sdX1                               Repair FAT interactively
+sudo fatlabel /dev/sdX1                                  Show FAT label
+sudo fatlabel /dev/sdX1 LABEL                            Set FAT label
+sudo fatlabel -i /dev/sdX1                               Show FAT volume ID
