@@ -1,0 +1,62 @@
+qemu-img create -f qcow2 disk.qcow2 40G                                                   Create virtual disk
+qemu-img create -f qcow2 -b base.qcow2 -F qcow2 vm.qcow2                                  Create linked disk
+qemu-img info disk.qcow2                                                                  Show image info
+qemu-img check disk.qcow2                                                                 Check image errors
+qemu-img check -r all disk.qcow2                                                          Repair image
+qemu-img resize disk.qcow2 +10G                                                           Grow disk
+qemu-img resize --shrink disk.qcow2 30G                                                   Shrink disk
+qemu-img convert -p -O qcow2 in.vmdk out.qcow2                                            Convert to qcow2
+qemu-img convert -p -O raw in.qcow2 out.raw                                               Convert to raw
+qemu-img convert -p -c -O qcow2 in.qcow2 out.qcow2                                        Compress image
+qemu-img snapshot -l disk.qcow2                                                           List snapshots
+qemu-img snapshot -c NAME disk.qcow2                                                      Create snapshot
+qemu-img snapshot -a NAME disk.qcow2                                                      Restore snapshot
+qemu-img snapshot -d NAME disk.qcow2                                                      Delete snapshot
+qemu-img commit vm.qcow2                                                                  Merge into base
+qemu-img rebase -b new.qcow2 -F qcow2 vm.qcow2                                            Change base image
+qemu-img compare a.qcow2 b.qcow2                                                          Compare images
+qemu-system-x86_64 -enable-kvm -m 4G -cpu host -smp 4 -drive file=disk.qcow2,if=virtio    Boot VM
+-cdrom FILE.iso -boot d                                                                   Boot from ISO
+-boot menu=on                                                                             Show boot menu
+-nic user,model=virtio-net-pci                                                            Basic networking
+-nic user,hostfwd=tcp::2222-:22                                                           Forward SSH port
+-nic none                                                                                 Disable networking
+-device virtio-vga-gl -display gtk,gl=on                                                  Enable 3D graphics
+-audiodev pipewire,id=a0 -device intel-hda -device hda-duplex,audiodev=a0                 Enable audio
+-device qemu-xhci -device usb-host,vendorid=0xVID,productid=0xPID                         Pass USB device
+-drive if=pflash,format=raw,readonly=on,file=/usr/share/edk2/x64/OVMF_CODE.4m.fd          Load UEFI code
+-drive if=pflash,format=raw,file=OVMF_VARS.4m.fd                                          Load UEFI variables copy
+-virtfs local,path=DIR,mount_tag=share,security_model=mapped-xattr                        Share host folder
+mount -t 9p -o trans=virtio share /mnt                                                    Mount inside guest
+-snapshot                                                                                 Discard disk changes
+-nographic                                                                                Serial console only
+-monitor stdio                                                                            Monitor in terminal
+-daemonize -display none                                                                  Run in background
+qemu-system-x86_64 -machine help                                                          List machine types
+qemu-system-x86_64 -cpu help                                                              List CPU models
+qemu-system-x86_64 -device help                                                           List devices
+qemu-system-aarch64 -machine virt -cpu max                                                Base ARM64 options
+info status                                                                               Show VM state
+info block                                                                                Show disks
+info network                                                                              Show network
+info snapshots                                                                            List snapshots
+savevm NAME                                                                               Save VM state
+loadvm NAME                                                                               Restore VM state
+delvm NAME                                                                                Delete VM state
+stop                                                                                      Pause VM
+cont                                                                                      Resume VM
+system_powerdown                                                                          Shut down guest
+system_reset                                                                              Reset VM
+eject DEVICE                                                                              Eject media
+change DEVICE FILE                                                                        Change media
+quit                                                                                      Force quit QEMU
+Ctrl-Alt-g                                                                                Release mouse
+Ctrl-Alt-f                                                                                Toggle fullscreen
+Ctrl-Alt-2 / Ctrl-Alt-1                                                                   Monitor / guest screen
+Ctrl-a x                                                                                  Quit nographic mode
+Ctrl-a c                                                                                  Switch serial and monitor
+sudo modprobe nbd max_part=8                                                              Load NBD module
+sudo qemu-nbd -c /dev/nbd0 disk.qcow2                                                     Connect image
+sudo mount /dev/nbd0p1 /mnt                                                               Mount partition
+sudo umount /mnt                                                                          Unmount partition
+sudo qemu-nbd -d /dev/nbd0                                                                Disconnect image
