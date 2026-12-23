@@ -1,0 +1,32 @@
+Alt+Shift+Enter                             Open terminal
+Alt+p                                       Open dmenu
+Alt+b                                       Toggle status bar
+Alt+j                                       Focus next window
+Alt+k                                       Focus previous window
+Alt+i                                       Increase master count
+Alt+d                                       Decrease master count
+Alt+h                                       Shrink master area
+Alt+l                                       Expand master area
+Alt+Enter                                   Swap with master
+Alt+Tab                                     Previous tag view
+Alt+Shift+c                                 Close window
+Alt+t                                       Tiled layout
+Alt+f                                       Floating layout
+Alt+m                                       Monocle layout
+Alt+Space                                   Switch to previous layout
+Alt+Shift+Space                             Toggle floating window
+Alt+1                                       View tag 1
+Alt+Shift+1                                 Move window to tag 1
+Alt+Ctrl+1                                  Toggle tag 1 view
+Alt+Ctrl+Shift+1                            Toggle window on tag 1
+Alt+0                                       View all tags
+Alt+Shift+0                                 Show window on all tags
+Alt+,                                       Focus previous monitor
+Alt+.                                       Focus next monitor
+Alt+Shift+,                                 Send to previous monitor
+Alt+Shift+.                                 Send to next monitor
+Alt+Shift+q                                 Quit dwm
+Alt+LeftClick                               Move window
+Alt+MiddleClick                             Toggle floating window
+Alt+RightClick                              Resize window
+man dwm                                     Open manual
