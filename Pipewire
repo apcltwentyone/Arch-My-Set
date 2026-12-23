@@ -1,0 +1,47 @@
+pipewire --version                                              Show PipeWire version
+pipewire-pulse --version                                        Show pipewire-pulse version
+wireplumber --version                                           Show WirePlumber version
+systemctl --user status pipewire pipewire-pulse wireplumber     Show service status
+systemctl --user enable --now pipewire-pulse wireplumber        Enable and start services
+systemctl --user restart pipewire pipewire-pulse wireplumber    Restart audio services
+journalctl --user -u pipewire -f                                Follow PipeWire logs
+journalctl --user -u wireplumber -f                             Follow WirePlumber logs
+wpctl status                                                    List devices and streams
+wpctl inspect ID                                                Show object details
+wpctl set-default ID                                            Set default device
+wpctl get-volume @DEFAULT_AUDIO_SINK@                           Show volume
+wpctl set-volume @DEFAULT_AUDIO_SINK@ 50%                       Set volume to 50%
+wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+                Volume up, max 100%
+wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-                       Volume down
+wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle                      Toggle speaker mute
+wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle                    Toggle mic mute
+wpctl set-profile ID INDEX                                      Change device profile
+pw-cli info 0                                                   Show core info
+pw-cli ls Node                                                  List nodes
+pw-dump                                                         Dump objects as JSON
+pw-top                                                          Monitor audio performance
+pw-mon                                                          Monitor object changes
+pw-play file.wav                                                Play audio
+pw-record file.wav                                              Record audio
+pw-link -o                                                      List output ports
+pw-link -i                                                      List input ports
+pw-link -l                                                      List links
+pw-link OUTPUT INPUT                                            Connect ports
+pw-link -d OUTPUT INPUT                                         Disconnect ports
+pw-metadata -n settings                                         Show runtime settings
+pw-metadata -n settings 0 clock.force-quantum 256               Force buffer size
+pw-metadata -n settings 0 clock.force-quantum 0                 Reset buffer size
+pw-metadata -n settings 0 clock.force-rate 48000                Force sample rate
+pw-metadata -n settings 0 clock.force-rate 0                    Reset sample rate
+pactl info                                                      Show PulseAudio server info
+pactl list short sinks                                          List outputs
+pactl list short sources                                        List inputs
+pactl set-default-sink NAME                                     Set default output
+pactl set-sink-volume @DEFAULT_SINK@ 50%                        Set output volume
+aplay -l                                                        List ALSA playback devices
+arecord -l                                                      List ALSA capture devices
+aplay -D pipewire file.wav                                      Play through ALSA plugin
+speaker-test -D pipewire -c 2                                   Test stereo speakers
+pw-jack reaper                                                  Run app with JACK
+pw-jack jack_lsp                                                List JACK ports
+pw-jack jack_connect OUTPUT INPUT                               Connect JACK ports
