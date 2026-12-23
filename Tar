@@ -1,0 +1,33 @@
+tar --help                               Show help
+tar --version                            Show version
+man tar                                  Open manual
+tar -cf a.tar file1 file2                Archive multiple files
+tar -cf a.tar dir/                       Archive a directory
+tar -czf a.tar.gz dir/                   Create gzip archive
+tar -cjf a.tar.bz2 dir/                  Create bzip2 archive
+tar -cJf a.tar.xz dir/                   Create xz archive
+tar --zstd -cf a.tar.zst dir/            Create zstd archive
+tar -caf a.tar.xz dir/                   Pick compression by suffix
+tar -cvf a.tar dir/                      Show files while archiving
+tar -cf a.tar --exclude='*.o' dir/       Exclude object files
+tar -cf a.tar -C dir .                   Archive contents only
+tar -cpf a.tar dir/                      Store file permissions
+tar -tf a.tar                            List contents
+tar -tvf a.tar                           List detailed info
+tar -xf a.tar                            Extract archive
+tar -xvf a.tar                           Extract and show files
+tar -xzf a.tar.gz                        Extract gzip archive
+tar -xjf a.tar.bz2                       Extract bzip2 archive
+tar -xJf a.tar.xz                        Extract xz archive
+tar --zstd -xf a.tar.zst                 Extract zstd archive
+tar -xf a.tar -C out/                    Extract to existing out/
+tar -xf a.tar file1                      Extract one file
+tar -xf a.tar --wildcards '*.c'          Extract C files
+tar -xf a.tar --strip-components=1       Remove top folder
+tar -xpf a.tar                           Restore file permissions
+tar -xkf a.tar                           Keep existing files
+tar -rf a.tar file1                      Append to archive
+tar -uf a.tar file1                      Append if newer
+tar --delete -f a.tar file1              Delete from archive
+tar -df a.tar                            Compare with filesystem
+tar -cf - dir/ | ssh host 'tar -xf -'    Copy over SSH
