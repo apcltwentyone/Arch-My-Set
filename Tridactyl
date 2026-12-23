@@ -1,0 +1,58 @@
+j / k                                 Scroll down / up
+h / l                                 Scroll left / right
+gg / G                                Go to top / bottom
+Ctrl-d / Ctrl-u                       Half page down / up
+Ctrl-f / Ctrl-b                       Full page down / up
+^ / $                                 Scroll far left / right
+H / L                                 Back / forward
+r / R                                 Reload / hard reload
+x                                     Stop loading
+f / F                                 Follow link / background tab
+gi                                    Focus input field
+;y                                    Copy link URL
+;s                                    Save link target
+;i / ;I                               Open image / in tab
+;k                                    Delete page element
+;p                                    Copy element text
+o / O                                 Open URL / edit current
+t / T                                 New tab / edit current
+w / W                                 New window / edit current
+s / S                                 Search / in new tab
+p / P                                 Open clipboard / in tab
+yy / yt / ym                          Copy URL / title / Markdown
+gu / gU                               Parent URL / root URL
+[[ / ]]                               Previous / next page
+J / K                                 Previous / next tab
+g0 / g$                               First / last tab
+b                                     Switch tabs
+d                                     Close tab
+u / U                                 Restore tab / window
+<< / >>                               Move tab left / right
+Alt-p / Alt-m                         Pin / mute tab
+zi / zo / zz                          Zoom in / out / reset
+a / A                                 Bookmark URL / toggle bookmark
+M KEY                                 Set quickmark
+go KEY / gn KEY                       Open quickmark / new tab
+m KEY / ` KEY                         Set / jump to mark
+gr                                    Toggle reader mode
+.                                     Repeat last action
+:                                     Open command line
+Shift-Insert                          Toggle ignore mode
+:help / :tutor                        Help / tutorial
+:open URL                             Open URL
+:tabopen URL                          Open in new tab
+:winopen -private URL                 Open private window
+:bmarks QUERY                         Search bookmarks
+:tabonly                              Close other tabs
+:tabduplicate / :tabdetach            Duplicate / detach tab
+:viewsource                           View page source
+:bind KEY COMMAND                     Add keybinding
+:unbind KEY                           Remove keybinding
+:bindurl PATTERN KEY COMMAND          Bind for specific site
+:set / :get / :unset NAME             Change / show / reset setting
+:seturl PATTERN NAME VALUE            Set site-specific setting
+:viewconfig                           Show configuration
+:colourscheme dark                    Use dark theme
+:blacklistadd PATTERN                 Ignore matching sites
+:mktridactylrc / :source              Export / load configuration
+:qall                                 Close all windows
