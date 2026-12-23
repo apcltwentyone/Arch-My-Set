@@ -1,0 +1,37 @@
+lsblk -f                                                                     List filesystems
+cryptsetup --help                                                            Show help
+cryptsetup --version                                                         Show version
+cryptsetup benchmark                                                         Test cipher speed
+sudo cryptsetup luksFormat /dev/sdXn                                         Create LUKS (ERASES DATA)
+sudo cryptsetup open /dev/sdXn secret                                        Unlock volume
+sudo mkfs.ext4 /dev/mapper/secret                                            Format ext4 (ERASES DATA)
+sudo mount /dev/mapper/secret /mnt                                           Mount volume
+sudo umount /mnt                                                             Unmount volume
+sudo cryptsetup close secret                                                 Lock volume
+sudo cryptsetup status secret                                                Show mapping status
+sudo cryptsetup isLuks -v /dev/sdXn                                          Check if LUKS
+sudo cryptsetup luksDump /dev/sdXn                                           Show header info
+sudo cryptsetup luksUUID /dev/sdXn                                           Show UUID
+sudo cryptsetup resize secret                                                Resize open volume
+sudo cryptsetup refresh secret                                               Reload volume settings
+sudo cryptsetup luksSuspend secret                                           Suspend and wipe key
+sudo cryptsetup luksResume secret                                            Resume suspended volume
+sudo cryptsetup luksAddKey /dev/sdXn                                         Add passphrase
+sudo cryptsetup luksChangeKey /dev/sdXn                                      Change passphrase
+sudo cryptsetup luksRemoveKey /dev/sdXn                                      Remove passphrase
+sudo cryptsetup luksKillSlot /dev/sdXn 1                                     Wipe key slot 1
+sudo cryptsetup luksConvertKey /dev/sdXn --pbkdf argon2id                    Change key derivation
+dd if=/dev/urandom of=keyfile bs=64 count=1                                  Generate keyfile
+chmod 600 keyfile                                                            Restrict keyfile access
+sudo cryptsetup luksAddKey /dev/sdXn keyfile                                 Add keyfile
+sudo cryptsetup open /dev/sdXn secret --key-file keyfile                     Unlock with keyfile
+sudo cryptsetup luksHeaderBackup /dev/sdXn --header-backup-file header.img   Back up header
+sudo cryptsetup luksHeaderRestore /dev/sdXn --header-backup-file header.img  Restore header (OVERWRITES)
+sudo cryptsetup config /dev/sdXn --label MYDISK                              Set label
+sudo cryptsetup token add /dev/sdXn --key-description NAME                   Add keyring token
+sudo cryptsetup token export /dev/sdXn --token-id 0                          Show token JSON
+sudo cryptsetup token remove /dev/sdXn --token-id 0                          Remove token
+sudo cryptsetup convert /dev/sdXn --type luks2                               Convert to LUKS2
+sudo cryptsetup repair /dev/sdXn                                             Repair header
+sudo cryptsetup reencrypt /dev/sdXn                                          Re-encrypt (BACK UP FIRST)
+sudo cryptsetup erase /dev/sdXn                                              Wipe all keys (DATA LOST)
