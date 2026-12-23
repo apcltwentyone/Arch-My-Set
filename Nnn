@@ -1,0 +1,65 @@
+nnn              Open file manager
+nnn ~/Downloads  Open a directory
+nnn -h           Show help
+nnn -V           Show version
+nnn -d           Detail mode
+nnn -H           Show hidden files
+nnn -e           Open text files in editor
+nnn -E           Use EDITOR for internal edits
+nnn -x           Copy paths to system clipboard
+nnn -r           Show copy/move progress
+nnn -R           Disable rollover at edges
+nnn -S           Persistent session
+nnn -U           Show user and group
+nnn -A           Disable auto-enter on filter
+nnn -n           Type-to-navigate mode
+nnn -o           Open files only on Enter
+nnn -Q           Quit without confirmation
+man nnn          Open manual
+h                Parent directory
+j                Move down
+k                Move up
+l                Open
+Enter            Open
+g                First entry
+G                Last entry
+~                Home directory
+@                Start directory
+-                Previous directory
+`                Root directory
+.                Toggle hidden files
+Tab              Next context
+1                Context 1
+2                Context 2
+3                Context 3
+4                Context 4
+/                Filter entries
+'                Jump to first file
+b                Open bookmarks
+,                Mark current directory
+Space            Select entry
+m                Select range
+a                Select all
+A                Invert selection
+n                Create new item
+o                Open with
+e                Edit file
+r                Batch rename
+p                Copy selection here
+v                Move selection here
+w                Copy or move as
+x                Delete
+z                Archive
+f                File details
+d                Toggle detail mode
+t                Sort options
+;                Run plugin
+!                Open shell
+]                Command prompt
+=                Launch application
+c                Connect to remote
+u                Unmount
+s                Manage sessions
+?                Show key help
+q                Quit context
+Ctrl+q           Quit nnn
