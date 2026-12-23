@@ -1,1 +1,74 @@
+gdb ./bin                                          Debug program
+break main                                         Set breakpoint
+run                                                Start program
+ni / si                                            Step over / into
+x/20gx $rsp                                        Examine stack
 
+gdb-gef ./bin                                      Start GDB with GEF
+context                                            Show registers and stack
+vmmap                                              Show memory map
+pattern create 200                                 Create cyclic pattern
+
+gdb-pwndbg ./bin                                   Start GDB with pwndbg
+checksec                                           Show binary protections
+telescope $rsp                                     Follow stack pointers
+cyclic 200                                         Create cyclic pattern
+
+lldb ./bin                                         Debug program
+breakpoint set -n main                             Set breakpoint
+run                                                Start program
+bt                                                 Show backtrace
+
+rr record ./bin                                    Record execution
+rr replay                                          Replay recording
+reverse-continue                                   Run backwards
+
+valgrind --leak-check=full ./bin                   Find memory leaks
+valgrind --track-origins=yes ./bin                 Trace uninitialized values
+
+edb --run ./bin                                    Open graphical debugger
+
+r2 -A ./bin                                        Open and analyze
+afl                                                List functions
+pdf @ main                                         Disassemble main
+iz                                                 List strings
+
+ghidra                                             Open GUI
+
+imhex FILE                                         Open hex editor
+
+binwalk FILE                                       Scan embedded data
+binwalk -e FILE                                    Extract embedded files
+
+patchelf --print-interpreter ./bin                 Show loader
+patchelf --set-interpreter ./ld.so ./bin           Change loader
+patchelf --set-rpath . ./bin                       Set library path
+
+checksec file ./bin                                Check binary protections
+
+yara rules.yar FILE                                Scan file
+yara -r rules.yar DIR                              Scan directory
+
+pwn template ./bin > exploit.py                    Create exploit template
+pwn cyclic 200                                     Create cyclic pattern
+pwn cyclic -l 0x61616162                           Find offset
+pwnpy exploit.py                                   Run exploit script
+
+pwninit                                            Set up challenge files
+
+one_gadget libc.so.6                               Find shell gadgets
+
+ropper --file ./bin --search "pop rdi"             Search gadgets
+
+~/venvs/pwn/bin/ROPgadget --binary ./bin           List gadgets
+~/venvs/pwn/bin/ROPgadget --binary ./bin --ropchain    Build ROP chain
+
+pwnpy solve.py                                     Run angr script
+
+afl-cc -o bin main.c                               Compile with instrumentation
+afl-fuzz -i in -o out -- ./bin @@                  Start fuzzing
+
+hfuzz-cc -o bin main.c                             Compile with instrumentation
+honggfuzz -i in -- ./bin ___FILE___                Start fuzzing
+
+syz-manager -config=my.cfg                         Start kernel fuzzing เอาคำอธิบายออก
