@@ -1,0 +1,12 @@
+cd ~/vms/debian
+qemu-system-x86_64 -enable-kvm -m 4G -smp 4 -drive file=debian.qcow2,if=virtio
+
+cd ~/vms/lfs
+qemu-system-x86_64 -enable-kvm -m 4G -smp 4 -drive file=lfs.qcow2,if=virtio
+
+cd ~/vms/windows11
+swtpm socket --tpmstate dir=~/vms/windows11/tpm --ctrl type=unixio,path=/tmp/swtpm-sock --tpm2 &
+qemu-system-x86_64 -enable-kvm -m 8G -smp 4 -drive if=pflash,format=raw,readonly=on,file=/usr/share/edk2-ovmf/x64/OVMF_CODE.fd -drive if=pflash,format=raw,file=./OVMF_VARS.fd -tpmdev emulator,id=tpm0,chardev=chrtpm -chardev socket,id=chrtpm,path=/tmp/swtpm-sock -device tpm-tis,tpmdev=tpm0 -drive file=windows11.qcow2,if=virtio -cpu host,hv_relaxed,hv_spinlocks=0x1fff,hv_vapic,hv_time
+
+cd ~/ksec/kernel-build
+qemu-system-x86_64 -enable-kvm -m 2G -kernel bzImage -initrd initramfs.cpio.gz -append "console=ttyS0 nokaslr nosmep nosmap mitigations=off" -nographic -s -S
