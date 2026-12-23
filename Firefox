@@ -1,0 +1,40 @@
+Ctrl-t / Ctrl-w                       New / close tab
+Ctrl-Shift-t                          Reopen closed tab
+Ctrl-n                                New window
+Ctrl-Shift-p                          Private window
+Ctrl-Shift-n                          Reopen closed window
+Ctrl-Tab / Ctrl-Shift-Tab             Next / previous tab
+Ctrl-PageDown / Ctrl-PageUp           Next / previous tab
+Alt-1..8 / Alt-9                      Select tab / last tab
+Ctrl-l                                Focus address bar
+Ctrl-k                                Search from address bar
+Alt-Left / Alt-Right                  Back / forward
+F5 / Ctrl-Shift-r                     Reload / hard reload
+Esc                                   Stop loading
+Ctrl-f                                Find in page
+Ctrl-g / Ctrl-Shift-g                 Find next / previous
+Ctrl-+ / Ctrl-- / Ctrl-0              Zoom in / out / reset
+F11                                   Fullscreen
+Ctrl-d                                Bookmark page
+Ctrl-Shift-o                          Manage bookmarks
+Ctrl-h                                History sidebar
+Ctrl-j                                Downloads (check your version)
+Ctrl-Shift-Delete                     Clear history
+Ctrl-Shift-a                          Add-ons manager
+Ctrl-s / Ctrl-p                       Save / print page
+Ctrl-u                                View source
+F9                                    Reader view
+F12                                   Developer tools
+Ctrl-Shift-k                          Web console
+Ctrl-Shift-m                          Responsive design mode
+firefox URL                           Open URL
+firefox --new-tab URL                 Open in new tab
+firefox --new-window URL              Open in new window
+firefox --private-window URL          Open private window
+firefox --search "QUERY"              Search the web
+firefox --ProfileManager              Manage profiles
+firefox -P NAME                       Use profile
+firefox --safe-mode                   Troubleshoot mode
+firefox --kiosk URL                   Kiosk mode
+firefox --screenshot FILE.png URL     Capture web page
+firefox --version                     Show version
