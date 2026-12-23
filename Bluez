@@ -1,0 +1,52 @@
+bluetoothctl                                         Start interactive shell
+bluetoothctl help                                    Show help
+bluetoothctl version                                 Show version
+bluetoothctl list                                    List controllers
+bluetoothctl show                                    Show controller info
+bluetoothctl select MAC                              Select controller
+bluetoothctl system-alias NAME                       Rename adapter
+bluetoothctl reset-alias                             Reset adapter name
+bluetoothctl power on                                Power on
+bluetoothctl power off                               Power off
+bluetoothctl pairable on                             Allow pairing
+bluetoothctl discoverable on                         Make visible
+bluetoothctl discoverable-timeout 60                 Visible for 60s
+bluetoothctl agent on                                Enable pairing agent
+bluetoothctl default-agent                           Set default agent
+bluetoothctl --timeout 10 scan on                    Scan for 10s
+bluetoothctl devices                                 List devices
+bluetoothctl devices Paired                          List paired devices
+bluetoothctl devices Connected                       List connected devices
+bluetoothctl info MAC                                Show device info
+bluetoothctl pair MAC                                Pair device
+bluetoothctl trust MAC                               Trust device
+bluetoothctl untrust MAC                             Untrust device
+bluetoothctl connect MAC                             Connect device
+bluetoothctl disconnect MAC                          Disconnect device
+bluetoothctl block MAC                               Block device
+bluetoothctl unblock MAC                             Unblock device
+bluetoothctl remove MAC                              Remove device
+menu scan                                            Open scan filter menu
+transport le                                         Scan BLE only
+menu gatt                                            Open GATT menu
+list-attributes MAC                                  List GATT attributes
+select-attribute UUID                                Select attribute
+attribute-info                                       Show attribute info
+read                                                 Read value
+write "0x01 0x02"                                    Write value
+notify on                                            Enable notifications
+back                                                 Return to main menu
+quit                                                 Exit shell
+btmgmt info                                          Show adapter details
+sudo btmgmt power on                                 Power on adapter
+sudo btmon                                           Monitor Bluetooth traffic
+sudo btmon -w log.btsnoop                            Save traffic to file
+btmon -r log.btsnoop                                 Read saved traffic
+rfkill list bluetooth                                Check radio block
+rfkill unblock bluetooth                             Unblock radio
+systemctl status bluetooth                           Show service status
+sudo systemctl start bluetooth                       Start service
+sudo systemctl stop bluetooth                        Stop service
+sudo systemctl restart bluetooth                     Restart service
+sudo systemctl enable --now bluetooth                Enable at boot and start
+journalctl -u bluetooth -f                           Follow service logs
