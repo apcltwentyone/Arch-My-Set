@@ -1,0 +1,60 @@
+nmcli help                                                                                                 Show help
+nmcli --version                                                                                            Show version
+nmcli general status                                                                                       Show overall status
+nmcli general hostname                                                                                     Show hostname
+nmcli general hostname NEWNAME                                                                             Change hostname
+nmcli general permissions                                                                                  Show permissions
+nmcli general logging                                                                                      Show logging settings
+sudo nmcli general logging level DEBUG                                                                     Set debug logging
+sudo nmcli general reload                                                                                  Reload NetworkManager
+nmcli networking                                                                                           Show networking state
+nmcli networking on                                                                                        Enable networking
+nmcli networking off                                                                                       Disable networking
+nmcli networking connectivity check                                                                        Check connectivity
+nmcli radio                                                                                                Show radio states
+nmcli radio all off                                                                                        Disable all radios
+nmcli radio all on                                                                                         Enable all radios
+nmcli radio wifi on                                                                                        Enable Wi-Fi
+nmcli radio wifi off                                                                                       Disable Wi-Fi
+nmcli radio wwan on                                                                                        Enable mobile broadband
+nmcli radio wwan off                                                                                       Disable mobile broadband
+nmcli device status                                                                                        List device status
+nmcli device show                                                                                          Show all device details
+nmcli device show wlan0                                                                                    Show wlan0 details
+nmcli device set wlan0 managed yes                                                                         Let NetworkManager manage
+nmcli device set wlan0 autoconnect yes                                                                     Enable device auto-connect
+nmcli device connect wlan0                                                                                 Connect device
+nmcli device disconnect wlan0                                                                              Disconnect device
+nmcli device reapply wlan0                                                                                 Reapply settings
+nmcli device modify wlan0 ipv4.dns "1.1.1.1"                                                               Change DNS temporarily
+sudo nmcli device delete br0                                                                               Delete virtual device
+nmcli device monitor                                                                                       Monitor devices
+nmcli device lldp list                                                                                     List LLDP neighbors
+nmcli device wifi list                                                                                     List Wi-Fi networks
+nmcli device wifi rescan                                                                                   Rescan Wi-Fi
+nmcli device wifi connect "SSID" password "PASSWORD"                                                       Connect to Wi-Fi
+nmcli device wifi connect "SSID" password "PASSWORD" hidden yes                                            Connect to hidden Wi-Fi
+nmcli --ask device wifi connect "SSID"                                                                     Prompt for password
+nmcli device wifi hotspot ifname wlan0 ssid "SSID" password "PASSWORD"                                     Start hotspot
+nmcli device wifi show-password                                                                            Show Wi-Fi password and QR
+nmcli connection show                                                                                      List connections
+nmcli connection show --active                                                                             List active connections
+nmcli connection show "NAME"                                                                               Show connection details
+nmcli connection up "NAME"                                                                                 Activate connection
+nmcli connection down "NAME"                                                                               Deactivate connection
+nmcli connection add type ethernet ifname eth0 con-name "NAME"                                             Add Ethernet connection
+nmcli connection modify "NAME" connection.autoconnect no                                                   Disable auto-connect
+nmcli connection modify "NAME" ipv4.method manual ipv4.addresses 192.168.1.50/24 ipv4.gateway 192.168.1.1  Set static IP
+nmcli connection modify "NAME" ipv4.method auto ipv4.addresses "" ipv4.gateway ""                          Switch back to DHCP
+nmcli connection edit "NAME"                                                                               Edit interactively
+nmcli connection clone "NAME" "NEWNAME"                                                                    Copy connection
+nmcli connection delete "NAME"                                                                             Delete connection
+nmcli connection monitor "NAME"                                                                            Monitor connection
+sudo nmcli connection reload                                                                               Reload connection files
+sudo nmcli connection load /etc/NetworkManager/system-connections/NAME.nmconnection                        Load one connection file
+nmcli connection import type wireguard file wg0.conf                                                       Import WireGuard config
+nmcli connection export "NAME" vpn.conf                                                                    Export VPN config
+nmcli agent secret                                                                                         Run password agent
+nmcli agent polkit                                                                                         Run polkit agent
+nmcli agent all                                                                                            Run both agents
+nmcli monitor                                                                                              Monitor NetworkManager
