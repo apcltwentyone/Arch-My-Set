@@ -1,0 +1,81 @@
+nvim file             Open file
+nvim -u NONE file     Open without config
+nvim -d file1 file2   Compare two files
+:w                    Save
+:q                    Quit
+:q!                   Quit without saving
+:wq                   Save and quit
+:wqa                  Save all and quit
+:e file               Open a file
+:saveas file          Save as
+i                     Insert before cursor
+a                     Insert after cursor
+o                     New line below
+v                     Visual mode
+V                     Visual line mode
+Ctrl+v                Visual block mode
+Esc                   Back to Normal mode
+h                     Move left
+j                     Move down
+k                     Move up
+l                     Move right
+w                     Next word
+b                     Previous word
+e                     End of word
+0                     Start of line
+^                     First non-blank character
+$                     End of line
+gg                    Top of file
+G                     Bottom of file
+:42                   Go to line 42
+Ctrl+d                Half page down
+Ctrl+u                Half page up
+%                     Jump to matching bracket
+yy                    Copy line
+dd                    Cut line
+p                     Paste after
+P                     Paste before
+x                     Delete character
+cw                    Change to word end
+ciw                   Change whole word
+ci"                   Change inside quotes
+u                     Undo
+Ctrl+r                Redo
+.                     Repeat last change
+>>                    Indent line
+<<                    Unindent line
+/word                 Search forward
+?word                 Search backward
+n                     Next match
+N                     Previous match
+*                     Search word under cursor
+:noh                  Clear highlight
+:%s/old/new/g         Replace all
+:%s/old/new/gc        Replace with confirm
+:sp file              Horizontal split
+:vsp file             Vertical split
+Ctrl+w h              Go to left window
+Ctrl+w j              Go to lower window
+Ctrl+w k              Go to upper window
+Ctrl+w l              Go to right window
+Ctrl+w q              Close window
+:tabnew               New tab
+gt                    Next tab
+gT                    Previous tab
+:ls                   List buffers
+:bn                   Next buffer
+:bp                   Previous buffer
+:bd                   Close buffer
+qa                    Record macro a
+q                     Stop recording
+@a                    Play macro a
+ma                    Set mark a
+'a                    Jump to mark a
+:!ls                  Run shell command
+:terminal             Open terminal
+:set number           Show line numbers
+:set relativenumber   Show relative numbers
+:syntax on            Enable highlighting
+:help                 Open help
+:Tutor                Start tutorial
+:checkhealth          Check setup health
