@@ -1,0 +1,37 @@
+bwrap --help                       Show all options
+bwrap --version                    Show version
+man bwrap                          Open manual
+--bind SRC DEST                    Mount read-write
+--ro-bind SRC DEST                 Mount read-only
+--ro-bind-try SRC DEST             Mount read-only if it exists
+--dev-bind SRC DEST                Mount with device access
+--symlink TARGET DEST              Create symlink
+--proc /proc                       Mount new procfs
+--dev /dev                         Create minimal /dev
+--tmpfs /tmp                       Mount empty tmpfs
+--dir PATH                         Create directory
+--file FD DEST                     Copy data from FD to file
+--chmod 700 PATH                   Change permissions
+--remount-ro PATH                  Remount as read-only
+--unshare-all                      Isolate all namespaces
+--share-net                        Keep network access
+--unshare-user                     New user namespace
+--unshare-pid                      New PID namespace
+--unshare-net                      Disable network access
+--unshare-ipc                      New IPC namespace
+--unshare-uts                      New hostname namespace
+--unshare-cgroup                   New cgroup namespace
+--uid 1000                         Set user ID
+--gid 1000                         Set group ID
+--hostname sandbox                 Set hostname (needs --unshare-uts)
+--chdir PATH                       Set working directory
+--clearenv                         Clear environment
+--setenv NAME VALUE                Set environment variable
+--unsetenv NAME                    Remove environment variable
+--new-session                      Block terminal input injection
+--die-with-parent                  Exit when parent exits
+--as-pid-1                         Run command as PID 1
+--cap-drop ALL                     Drop all capabilities
+--cap-add CAP                      Add capability
+--seccomp FD                       Load seccomp filter
+--args FD                          Read options from FD
