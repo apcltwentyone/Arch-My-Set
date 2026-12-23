@@ -1,0 +1,30 @@
+brightnessctl                                  Show default device info
+brightnessctl info                             Show device info
+brightnessctl --list                           List all devices
+brightnessctl --class=backlight --list         List screen backlights
+brightnessctl --class=leds --list              List LED devices
+brightnessctl get                              Get current brightness
+brightnessctl max                              Get maximum brightness
+brightnessctl -P get                           Get brightness as percentage
+brightnessctl -m info                          Machine-readable output
+brightnessctl set 50%                          Set to 50 percent
+brightnessctl set 500                          Set raw value
+brightnessctl set 100%                         Set full brightness
+brightnessctl set 5%+                          Increase by 5 percent
+brightnessctl set 5%-                          Decrease by 5 percent
+brightnessctl set +50                          Increase by raw value
+brightnessctl set 50-                          Decrease by raw value
+brightnessctl -n set 5%-                       Dim without going to zero
+brightnessctl --min-value=10 set 5%-           Set lowest dimming limit
+brightnessctl -e set 5%+                       Use exponential curve
+brightnessctl -e4 -n2 set 5%-                  Custom curve and minimum
+brightnessctl --device=DEVICE set 50%          Control specific device
+brightnessctl --device='*kbd_backlight' set 1  Set keyboard backlight
+brightnessctl --class=backlight set 50%        Control by class
+brightnessctl --save                           Save current brightness
+brightnessctl --restore                        Restore saved brightness
+brightnessctl --save set 10%                   Save, then dim
+brightnessctl --quiet set 50%                  Set without output
+brightnessctl --pretend set 50%                Test without changing
+brightnessctl --help                           Show help
+brightnessctl --version                        Show version
