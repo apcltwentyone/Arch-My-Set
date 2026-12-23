@@ -1,0 +1,27 @@
+maim -h                                                                       Show help
+maim -v                                                                       Show version
+man maim                                                                      Open manual
+maim shot.png                                                                 Capture full screen
+maim -s shot.png                                                              Capture selected area
+maim -u shot.png                                                              Hide mouse cursor
+maim -d 3 shot.png                                                            Capture after 3s
+maim -s -d 3 shot.png                                                         Select, then wait 3s
+maim -g 800x600+0+0 shot.png                                                  Capture fixed region
+maim -i WINDOWID shot.png                                                     Capture a window by ID
+maim -i $(xdotool getactivewindow) shot.png                                   Capture active window
+maim -f jpg shot.jpg                                                          Save as JPG
+maim -m 10 shot.png                                                           Set compression level 10
+maim -f jpg -m 8 shot.jpg                                                     JPG with quality 8
+maim -s -b 3 shot.png                                                         Selection border 3px
+maim -s -p 5 shot.png                                                         Selection padding 5px
+maim -s -c 1,0,0 shot.png                                                     Red selection color
+maim -s -l -c 0.3,0.4,0.6,0.4 shot.png                                        Highlight selection area
+maim -s -n shot.png                                                           Ignore window decorations
+maim -s -t 10 shot.png                                                        Set click tolerance 10px
+maim -s -k shot.png                                                           Disable keyboard cancel
+maim -s -o shot.png                                                           Disable OpenGL
+maim -s -q shot.png                                                           Quiet mode
+maim ~/Pictures/$(date +%F_%T).png                                            Save with timestamp
+maim -s | xclip -selection clipboard -t image/png                             Copy selection
+maim -i $(xdotool getactivewindow) | xclip -selection clipboard -t image/png  Copy active window
+maim | feh -                                                                  View without saving
