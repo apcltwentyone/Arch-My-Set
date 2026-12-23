@@ -1,40 +1,73 @@
-ffmpeg -version                                                                           Show version
-ffmpeg -h full                                                                            Show all options
-ffmpeg -formats                                                                           List formats
-ffmpeg -codecs                                                                            List codecs
-ffmpeg -encoders                                                                          List encoders
-ffmpeg -filters                                                                           List filters
-ffmpeg -hwaccels                                                                          List hardware acceleration
-ffmpeg -devices                                                                           List devices
-ffprobe in.mp4                                                                            Show file info
-ffplay in.mp4                                                                             Play file
-ffmpeg -i in.mkv out.mp4                                                                  Convert format
-ffmpeg -i in.mkv -c copy out.mp4                                                          Remux without re-encoding
-ffmpeg -i in.mp4 -c:v libx264 -crf 23 out.mp4                                             Encode H.264
-ffmpeg -i in.mp4 -c:v libx265 -crf 28 out.mp4                                             Encode H.265
-ffmpeg -i in.mp4 -c:v libsvtav1 -crf 32 out.mkv                                           Encode AV1
-ffmpeg -i in.mp4 -c:v h264_nvenc -cq 23 out.mp4                                           Encode with NVIDIA GPU
-ffmpeg -ss 00:01:00 -i in.mp4 -t 30 -c copy out.mp4                                       Cut 30s clip
-ffmpeg -f concat -safe 0 -i list.txt -c copy out.mp4                                      Join files
-ffmpeg -i in.mp4 -vf scale=1280:-2 out.mp4                                                Resize video
-ffmpeg -i in.mp4 -vf crop=640:480:0:0 out.mp4                                             Crop video
-ffmpeg -i in.mp4 -vf transpose=1 out.mp4                                                  Rotate 90° clockwise
-ffmpeg -i in.mp4 -vf hflip out.mp4                                                        Flip horizontally
-ffmpeg -i in.mp4 -r 30 out.mp4                                                            Change frame rate
-ffmpeg -i in.mp4 -vf "setpts=0.5*PTS" -af atempo=2.0 out.mp4                              Double speed
-ffmpeg -i in.mp4 -vf subtitles=sub.srt out.mp4                                            Burn in subtitles
-ffmpeg -i in.mp4 -i logo.png -filter_complex overlay=10:10 out.mp4                        Add watermark
-ffmpeg -i in.mp4 -an -c:v copy out.mp4                                                    Remove audio
-ffmpeg -i in.mp4 -vn -c:a libmp3lame -q:a 2 out.mp3                                       Extract MP3
-ffmpeg -i in.mp4 -i music.mp3 -map 0:v -map 1:a -c:v copy -shortest out.mp4               Replace audio
-ffmpeg -i in.mp4 -af volume=1.5 -c:v copy out.mp4                                         Raise volume
-ffmpeg -i in.mp4 -af loudnorm -c:v copy out.mp4                                           Normalize loudness
-ffmpeg -i in.wav -c:a flac out.flac                                                       Convert to FLAC
-ffmpeg -ss 5 -i in.mp4 -frames:v 1 shot.png                                               Take screenshot
-ffmpeg -i in.mp4 -vf fps=1 frame_%04d.png                                                 Extract 1 frame per second
-ffmpeg -framerate 30 -i frame_%04d.png -pix_fmt yuv420p out.mp4                           Images to video
-ffmpeg -i in.mp4 -vf "fps=10,scale=480:-1" out.gif                                        Make GIF
-ffmpeg -f x11grab -framerate 30 -video_size 1920x1080 -i :0.0 out.mp4                     Record screen
-ffmpeg -f v4l2 -i /dev/video0 out.mp4                                                     Record webcam
-ffmpeg -f pulse -i default out.wav                                                        Record microphone
-ffmpeg -re -i in.mp4 -c copy -f flv rtmp://server/live/KEY                                Stream to RTMP
+ffmpeg -version                                                                 Show version
+ffmpeg -h full                                                                  Show all options
+ffmpeg -formats                                                                 List formats
+ffmpeg -codecs                                                                  List codecs
+ffmpeg -encoders                                                                List encoders
+ffmpeg -filters                                                                 List filters
+ffmpeg -hwaccels                                                                List hardware acceleration
+ffmpeg -devices                                                                 List devices
+ffprobe in.mp4                                                                  Show file info
+ffplay in.mp4                                                                   Play file
+ffmpeg -i in.mkv out.mp4                                                        Convert format
+ffmpeg -i in.mkv -c copy out.mp4                                                Remux without re-encoding
+ffmpeg -i in.mp4 -c:v libx264 -crf 23 out.mp4                                   Encode H.264
+ffmpeg -i in.mp4 -c:v libx265 -crf 28 out.mp4                                   Encode H.265
+ffmpeg -i in.mp4 -c:v libsvtav1 -crf 32 out.mkv                                 Encode AV1
+ffmpeg -i in.mp4 -c:v h264_nvenc -cq 23 out.mp4                                 Encode with NVIDIA GPU
+ffmpeg -ss 00:01:00 -i in.mp4 -t 30 -c copy out.mp4                             Cut 30s clip
+ffmpeg -f concat -safe 0 -i list.txt -c copy out.mp4                            Join files
+ffmpeg -i in.mp4 -vf scale=1280:-2 out.mp4                                      Resize video
+ffmpeg -i in.mp4 -vf crop=640:480:0:0 out.mp4                                   Crop video
+ffmpeg -i in.mp4 -vf transpose=1 out.mp4                                        Rotate 90° clockwise
+ffmpeg -i in.mp4 -vf hflip out.mp4                                              Flip horizontally
+ffmpeg -i in.mp4 -r 30 out.mp4                                                  Change frame rate
+ffmpeg -i in.mp4 -vf "setpts=0.5*PTS" -af atempo=2.0 out.mp4                    Double speed
+ffmpeg -i in.mp4 -vf subtitles=sub.srt out.mp4                                  Burn in subtitles
+ffmpeg -i in.mp4 -i logo.png -filter_complex overlay=10:10 out.mp4              Add watermark
+ffmpeg -i in.mp4 -an -c:v copy out.mp4                                          Remove audio
+ffmpeg -i in.mp4 -vn -c:a libmp3lame -q:a 2 out.mp3                             Extract MP3
+ffmpeg -i in.mp4 -i music.mp3 -map 0:v -map 1:a -c:v copy -shortest out.mp4     Replace audio
+ffmpeg -i in.mp4 -af volume=1.5 -c:v copy out.mp4                               Raise volume
+ffmpeg -i in.mp4 -af loudnorm -c:v copy out.mp4                                 Normalize loudness
+ffmpeg -i in.wav -c:a flac out.flac                                             Convert to FLAC
+ffmpeg -ss 5 -i in.mp4 -frames:v 1 shot.png                                     Take screenshot
+ffmpeg -i in.mp4 -vf fps=1 frame_%04d.png                                       Extract 1 frame per second
+ffmpeg -framerate 30 -i frame_%04d.png -pix_fmt yuv420p out.mp4                 Images to video
+ffmpeg -i in.mp4 -vf "fps=10,scale=480:-1" out.gif                              Make GIF
+ffmpeg -f x11grab -framerate 30 -video_size 1920x1080 -i :0.0 out.mp4           Record screen
+ffmpeg -f v4l2 -i /dev/video0 out.mp4                                           Record webcam
+ffmpeg -f pulse -i default out.wav                                              Record microphone
+ffmpeg -re -i in.mp4 -c copy -f flv rtmp://server/live/KEY                      Stream to RTMP
+v4l2-ctl -h                                                                     Show help
+v4l2-ctl --help-all                                                             Show all options
+v4l2-ctl --version                                                              Show version
+v4l2-ctl --list-devices                                                         List devices
+v4l2-ctl -d /dev/video0 -D                                                      Show driver info
+v4l2-ctl -d /dev/video0 --all                                                   Show everything
+v4l2-ctl -d /dev/video0 --list-formats                                          List pixel formats
+v4l2-ctl -d /dev/video0 --list-formats-ext                                      List formats, sizes, FPS
+v4l2-ctl -d /dev/video0 -V                                                      Show current format
+v4l2-ctl -d /dev/video0 --set-fmt-video=width=1280,height=720,pixelformat=MJPG  Set resolution and format
+v4l2-ctl -d /dev/video0 -P                                                      Show stream settings
+v4l2-ctl -d /dev/video0 -p 30                                                   Set 30 FPS
+v4l2-ctl -d /dev/video0 -l                                                      List controls
+v4l2-ctl -d /dev/video0 -L                                                      List controls and menus
+v4l2-ctl -d /dev/video0 -C brightness                                           Get brightness
+v4l2-ctl -d /dev/video0 -c brightness=128                                       Set brightness
+v4l2-ctl -d /dev/video0 -c contrast=32                                          Set contrast
+v4l2-ctl -d /dev/video0 -c saturation=64                                        Set saturation
+v4l2-ctl -d /dev/video0 -c sharpness=3                                          Set sharpness
+v4l2-ctl -d /dev/video0 -c gain=50                                              Set gain
+v4l2-ctl -d /dev/video0 -c auto_exposure=1                                      Manual exposure
+v4l2-ctl -d /dev/video0 -c exposure_time_absolute=200                           Set exposure time
+v4l2-ctl -d /dev/video0 -c white_balance_automatic=0                            Disable auto white balance
+v4l2-ctl -d /dev/video0 -c white_balance_temperature=4500                       Set white balance
+v4l2-ctl -d /dev/video0 -c focus_automatic_continuous=0                         Disable autofocus
+v4l2-ctl -d /dev/video0 -c power_line_frequency=1                               Reduce 50Hz flicker
+v4l2-ctl -d /dev/video0 --list-inputs                                           List inputs
+v4l2-ctl -d /dev/video0 -i 0                                                    Select input 0
+v4l2-ctl -d /dev/video0 --stream-mmap --stream-count=1 --stream-to=frame.raw    Capture one frame
+v4l2-compliance -d /dev/video0                                                  Test driver compliance
+sudo modprobe v4l2loopback                                                      Create virtual camera
+sudo modprobe -r v4l2loopback                                                   Remove virtual camera
+ffplay -f v4l2 -i /dev/video0                                                   Preview camera
