@@ -1,0 +1,43 @@
+surge                                          Open TUI
+surge URL                                      Open TUI and download
+surge URL -o DIR                               Set download directory
+surge --batch urls.txt                         Download URL list
+surge URL --exit-when-done                     Exit after downloads finish
+surge --no-resume                              Skip auto-resume
+surge --no-server                              TUI without HTTP API
+surge --reset-settings                         Reset settings and keybindings
+surge server                                   Run headless server
+surge server URL                               Start server with download
+surge server --port 1700                       Set server port
+surge server stop                              Stop running server
+surge server status                            Show server status
+surge connect                                  Connect to local server
+surge connect HOST:PORT                        Connect to remote server
+surge add URL                                  Queue download
+surge add --batch urls.txt                     Queue URL list
+surge add URL -o DIR                           Queue into directory
+surge ls                                       List downloads
+surge ls ID                                    Show download details
+surge ls --json                                Output as JSON
+surge ls --watch                               Watch live progress
+surge pause ID                                 Pause download
+surge pause --all                              Pause all downloads
+surge resume ID                                Resume download
+surge resume --all                             Resume all downloads
+surge refresh ID URL                           Replace expired URL
+surge limit ID SPEED                           Limit one download
+surge limit --global SPEED                     Limit total speed
+surge limit --default SPEED                    Set default per-download limit
+surge rm ID                                    Remove download
+surge rm ID --purge                            Remove and purge files
+surge config                                   List settings
+surge config PATH                              Show one setting
+surge config PATH VALUE                        Change setting
+surge token                                    Show API token
+surge service start                            Start service
+surge service stop                             Stop service
+surge service status                           Check service status
+surge service token                            Show service token
+surge --host HOST:PORT --token TOKEN ls        Control remote server
+surge bug-report                               Report a bug
+surge --help                                   Show help
