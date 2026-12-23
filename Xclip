@@ -1,0 +1,28 @@
+xclip -help                                  Show help
+xclip -version                               Show version
+man xclip                                    Open manual
+echo "hello" | xclip                         Copy to primary selection
+echo "hello" | xclip -selection clipboard    Copy to clipboard
+xclip -selection clipboard file.txt          Copy file contents
+xclip -selection clipboard < file.txt        Copy from redirected file
+ls | xclip -sel clip                         Copy command output
+pwd | xclip -sel clip -r                     Copy without trailing newline
+xclip -o                                     Paste primary selection
+xclip -selection clipboard -o                Paste clipboard
+xclip -sel clip -o > out.txt                 Save clipboard to file
+xclip -sel primary -o                        Paste primary selection
+xclip -sel secondary -o                      Paste secondary selection
+xclip -i file.txt                            Read input from file
+echo "hello" | xclip -f -sel clip            Copy and print input
+echo "hello" | xclip -l 1 -sel clip          Exit after one paste
+echo "hello" | xclip -quiet -sel clip        Run in foreground
+echo "hello" | xclip -silent -sel clip       Run in background
+echo "hello" | xclip -verbose -sel clip      Show detailed messages
+xclip -d :0 -o                               Use display :0
+xclip -sel clip -t image/png -i shot.png     Copy PNG image
+xclip -sel clip -t image/png -o > paste.png  Save clipboard image
+xclip -sel clip -t TARGETS -o                List available formats
+xclip -sel clip -t text/html -i page.html    Copy as HTML
+xclip-copyfile file1 file2                   Copy files
+xclip-cutfile file1                          Cut a file
+xclip-pastefile                              Paste files
