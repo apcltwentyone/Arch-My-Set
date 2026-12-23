@@ -1,0 +1,23 @@
+powerprofilesctl                                          List profiles
+powerprofilesctl -h                                       Show help
+powerprofilesctl version                                  Show version
+powerprofilesctl list                                     List profiles
+powerprofilesctl get                                      Show current profile
+powerprofilesctl set performance                          Set performance mode
+powerprofilesctl set balanced                             Set balanced mode
+powerprofilesctl set power-saver                          Set power saving mode
+powerprofilesctl list-holds                               List profile holds
+powerprofilesctl launch -p performance COMMAND            Run command in performance mode
+powerprofilesctl launch -p performance -r "Gaming" steam  Run with a reason
+powerprofilesctl list-actions                             List available actions
+powerprofilesctl configure-action NAME --enable           Enable an action
+powerprofilesctl configure-action NAME --disable          Disable an action
+powerprofilesctl query-battery-aware                      Show battery-aware status
+powerprofilesctl configure-battery-aware --enable         Enable battery-aware mode
+powerprofilesctl configure-battery-aware --disable        Disable battery-aware mode
+systemctl status power-profiles-daemon                    Show service status
+sudo systemctl start power-profiles-daemon                Start service
+sudo systemctl stop power-profiles-daemon                 Stop service
+sudo systemctl restart power-profiles-daemon              Restart service
+sudo systemctl enable --now power-profiles-daemon         Enable and start
+journalctl -u power-profiles-daemon -f                    Follow service logs
