@@ -1,0 +1,39 @@
+zip -h                             Show help
+zip -h2                            Show extended help
+zip -v                             Show version
+man zip                            Open manual
+zip a.zip file1 file2              Archive multiple files
+zip -r a.zip dir/                  Archive a directory
+zip -9 -r a.zip dir/               Maximum compression
+zip -0 -r a.zip dir/               Store without compression
+zip -e -r a.zip dir/               Encrypt with password
+zip -q -r a.zip dir/               Quiet mode
+zip -j a.zip dir/file1             Add without folder path
+zip -r a.zip dir/ -x '*.o'         Exclude object files
+zip -r a.zip dir/ -i '*.c'         Include only C files
+zip -y -r a.zip dir/               Store symlinks as links
+zip -u a.zip file1                 Update or add file
+zip -f a.zip                       Refresh changed files only
+zip -FS -r a.zip dir/              Sync archive with directory
+zip -m a.zip file1                 Move file into archive
+zip -d a.zip file1                 Delete from archive
+zip -s 100m -r a.zip dir/          Split into 100MB parts
+zip -s 0 a.zip --out full.zip      Merge split archive
+zip -T a.zip                       Test archive integrity
+zip -F bad.zip --out fixed.zip     Repair damaged archive
+zip -FF bad.zip --out fixed.zip    Deep repair archive
+zip -z a.zip                       Add archive comment
+unzip a.zip                        Extract archive
+unzip a.zip -d out/                Extract to out/
+unzip a.zip file1                  Extract one file
+unzip -l a.zip                     List contents
+unzip -v a.zip                     List detailed info
+unzip -t a.zip                     Test archive integrity
+unzip -o a.zip                     Overwrite without asking
+unzip -n a.zip                     Never overwrite files
+unzip -q a.zip                     Quiet mode
+unzip -j a.zip                     Extract without folders
+unzip -p a.zip file1               Pipe file to stdout
+unzip a.zip -x '*.log'             Exclude log files
+unzip -z a.zip                     Show archive comment
+man unzip                          Open manual
