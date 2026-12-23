@@ -1,0 +1,50 @@
+lsblk                                                               List block devices
+lsblk -f                                                            Show filesystems and UUIDs
+lsblk -d -o NAME,SIZE,MODEL,ROTA                                    Show disk models and types
+blkid                                                               Show UUIDs and filesystem types
+df -h                                                               Show filesystem usage
+df -i                                                               Show inode usage
+du -sh DIR                                                          Show directory size
+du -h --max-depth=1 DIR                                             Show subdirectory sizes
+ncdu DIR                                                            Interactive usage viewer
+findmnt                                                             Show mounted filesystems
+sudo fdisk -l                                                       List partition tables
+sudo fdisk /dev/sdX                                                 Edit partitions
+sudo cfdisk /dev/sdX                                                Edit partitions with TUI
+sudo parted -l                                                      List all partitions
+sudo parted /dev/sdX                                                Open partition editor
+sudo sgdisk -p /dev/sdX                                             Print GPT table
+sudo sgdisk --zap-all /dev/sdX                                      Destroy partition tables (DANGER)
+sudo wipefs /dev/sdX                                                Show disk signatures
+sudo wipefs -a /dev/sdX                                             Erase disk signatures (DANGER)
+sudo mkfs.ext4 /dev/sdXN                                            Format as ext4 (DANGER)
+sudo mkfs.fat -F32 /dev/sdXN                                        Format as FAT32 (DANGER)
+sudo mkfs.btrfs /dev/sdXN                                           Format as Btrfs (DANGER)
+sudo mkfs.xfs /dev/sdXN                                             Format as XFS (DANGER)
+sudo mkfs.ntfs -f /dev/sdXN                                         Quick format as NTFS (DANGER)
+sudo mkswap /dev/sdXN                                               Create swap area (DANGER)
+sudo swapon /dev/sdXN                                               Enable swap
+sudo swapoff /dev/sdXN                                              Disable swap
+swapon --show                                                       Show active swap
+sudo mount /dev/sdXN /mnt                                           Mount partition
+sudo mount -o ro /dev/sdXN /mnt                                     Mount read-only
+sudo mount -a                                                       Mount all fstab entries
+sudo umount /mnt                                                    Unmount partition
+genfstab -U /mnt                                                    Print fstab by UUID
+sudo e2label /dev/sdXN NAME                                         Set ext4 label
+sudo tune2fs -l /dev/sdXN                                           Show ext4 details
+sudo fsck /dev/sdXN                                                 Check filesystem (unmounted only)
+sudo e2fsck -f /dev/sdXN                                            Force ext4 check (unmounted only)
+sudo resize2fs /dev/sdXN                                            Resize ext4 filesystem
+sudo fstrim -av                                                     Trim mounted SSD filesystems
+sudo smartctl -a /dev/sdX                                           Show disk health
+sudo smartctl -t short /dev/sdX                                     Run short self-test
+sudo nvme list                                                      List NVMe drives
+sudo nvme smart-log /dev/nvme0                                      Show NVMe health
+sudo hdparm -I /dev/sdX                                             Show drive details
+sudo hdparm -Tt /dev/sdX                                            Test read speed
+sudo dd if=/dev/sdX of=disk.img bs=4M status=progress               Create disk image
+sudo dd if=file.iso of=/dev/sdX bs=4M status=progress oflag=sync    Write bootable USB (DANGER)
+sudo cryptsetup luksFormat /dev/sdXN                                Encrypt partition (DANGER)
+sudo cryptsetup open /dev/sdXN NAME                                 Unlock encrypted partition
+sudo cryptsetup close NAME                                          Lock encrypted partition
