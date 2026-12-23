@@ -1,0 +1,38 @@
+dmenu_run                           Launch programs
+dmenu -v                            Show version
+dmenu -b                            Show at screen bottom
+dmenu -f                            Grab keyboard early
+dmenu -i                            Ignore case
+dmenu -l 10                         Vertical list, 10 lines
+dmenu -m 0                          Show on monitor 0
+dmenu -p "Run:"                     Set prompt
+dmenu -fn "monospace:size=12"       Set font
+dmenu -nb "#222222"                 Normal background color
+dmenu -nf "#bbbbbb"                 Normal text color
+dmenu -sb "#005577"                 Selected background color
+dmenu -sf "#eeeeee"                 Selected text color
+dmenu -w WINDOWID                   Embed into a window
+printf "one\ntwo\nthree\n" | dmenu  Choose from input lines
+ls | dmenu -l 10                    Choose from file list
+dmenu_path                          List programs in PATH
+stest -flx /usr/bin                 List executable files
+Enter                               Confirm selection
+Shift+Enter                         Confirm typed text
+Ctrl+Enter                          Output and keep open
+Tab                                 Complete with selection
+Esc                                 Cancel
+Up                                  Previous item
+Down                                Next item
+Left                                Move left
+Right                               Move right
+Home                                Go to start
+End                                 Go to end
+PageUp                              Previous page
+PageDown                            Next page
+Ctrl+u                              Delete to line start
+Ctrl+k                              Delete to line end
+Ctrl+w                              Delete previous word
+Ctrl+y                              Paste primary selection
+Ctrl+Shift+y                        Paste clipboard
+man dmenu                           Open dmenu manual
+man stest                           Open stest manual
