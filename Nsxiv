@@ -1,0 +1,79 @@
+nsxiv -h                                    Show help
+nsxiv -v                                    Show version
+man nsxiv                                   Open manual
+nsxiv image.png                             Open an image
+nsxiv *.jpg                                 Open all JPGs
+nsxiv dir/                                  Open a directory
+nsxiv -r dir/                               Open recursively
+nsxiv -t dir/                               Thumbnail mode
+nsxiv -f image.png                          Start fullscreen
+nsxiv -b image.png                          Hide status bar
+nsxiv -a anim.gif                           Play animation
+nsxiv -A 10 anim.gif                        Animate at 10 FPS
+nsxiv -S 3 dir/                             Slideshow, 3s delay
+nsxiv -n 5 dir/                             Start at image 5
+nsxiv -g 800x600 image.png                  Set window size
+nsxiv -s f image.png                        Fit to window
+nsxiv -z 150 image.png                      Zoom to 150%
+nsxiv -Z image.png                          Zoom to 100%
+nsxiv -G 5 image.png                        Set gamma
+nsxiv -N NAME image.png                     Set window name
+nsxiv -e WINDOWID image.png                 Embed into a window
+nsxiv -p image.png                          Private mode, no cache
+nsxiv -q dir/                               Quiet mode
+nsxiv -o dir/                               Print marked files on exit
+ls *.png | nsxiv -i                         Read list from stdin
+find . -name '*.png' -print0 | nsxiv -0 -i  Read null-separated list
+nsxiv -c                                    Clean thumbnail cache
+q                                           Quit
+Enter                                       Toggle image/thumbnail mode
+f                                           Toggle fullscreen
+b                                           Toggle status bar
+n                                           Next image
+p                                           Previous image
+Space                                       Next image
+Backspace                                   Previous image
+g                                           First image
+G                                           Last image
+[                                           Back 10 images
+]                                           Forward 10 images
+r                                           Reload image
+D                                           Remove from list
+h                                           Scroll left
+j                                           Scroll down
+k                                           Scroll up
+l                                           Scroll right
+H                                           Jump to left edge
+J                                           Jump to bottom edge
+K                                           Jump to top edge
+L                                           Jump to right edge
++                                           Zoom in
+-                                           Zoom out
+=                                           Zoom to 100%
+w                                           Shrink to fit
+W                                           Fit to window
+F                                           Fill window
+e                                           Fit width
+E                                           Fit height
+z                                           Center image
+a                                           Toggle anti-aliasing
+A                                           Toggle alpha background
+<                                           Rotate left
+>                                           Rotate right
+?                                           Rotate 180°
+|                                           Flip horizontally
+_                                           Flip vertically
+s                                           Toggle slideshow
+Ctrl+Space                                  Play/pause animation
+Ctrl+n                                      Next frame
+Ctrl+p                                      Previous frame
+{                                           Decrease gamma
+}                                           Increase gamma
+Ctrl+g                                      Reset gamma
+m                                           Mark/unmark image
+M                                           Mark/unmark range
+Ctrl+m                                      Invert marks
+Ctrl+u                                      Clear all marks
+N                                           Next marked image
+P                                           Previous marked image
+Ctrl+x                                      Key handler prefix
