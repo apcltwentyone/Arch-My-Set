@@ -1,0 +1,30 @@
+opencode                              Start TUI
+opencode DIR                          Open project directory
+opencode -c                           Continue last session
+opencode -s ID                        Open specific session
+opencode run "PROMPT"                 Run without TUI
+opencode serve                        Start headless server
+opencode web                          Start web interface
+opencode attach URL                   Connect to server
+opencode acp                          Start ACP server
+opencode auth login                   Add provider credentials
+opencode auth list                    List credentials
+opencode auth logout                  Remove credentials
+opencode models                       List available models
+opencode agent create                 Create agent
+opencode agent list                   List agents
+opencode mcp add                      Add MCP server
+opencode mcp list                     List MCP servers
+opencode mcp auth NAME                Authenticate MCP server
+opencode mcp logout NAME              Remove MCP credentials
+opencode mcp debug NAME               Debug MCP connection
+opencode session list                 List sessions
+opencode session delete ID            Delete session
+opencode stats                        Show usage and cost
+opencode export ID                    Export session
+opencode import FILE                  Import session
+opencode github install               Set up GitHub agent
+opencode github run                   Run GitHub agent
+opencode completion                   Generate shell completion
+opencode --help                       Show help
+opencode --version                    Show version
