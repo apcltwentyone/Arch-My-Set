@@ -1,0 +1,38 @@
+unzip -h                    Show help
+unzip -hh                   Show extended help
+unzip -v                    Show version
+man unzip                   Open manual
+unzip a.zip                 Extract archive
+unzip a                     Extract, .zip is implied
+unzip a.zip -d out/         Extract to out/
+unzip a.zip file1           Extract one file
+unzip a.zip 'dir/*'         Extract one directory
+unzip '*.zip'               Extract all ZIP files
+unzip a.zip -x '*.log'      Exclude log files
+unzip -l a.zip              List contents
+unzip -v a.zip              List detailed info
+unzip -t a.zip              Test archive integrity
+unzip -z a.zip              Show archive comment
+unzip -Z a.zip              Show ZipInfo listing
+unzip -Z1 a.zip             List filenames only
+unzip -o a.zip              Overwrite without asking
+unzip -n a.zip              Never overwrite files
+unzip -u a.zip              Update and add files
+unzip -f a.zip              Update existing files only
+unzip -B a.zip              Back up overwritten files
+unzip -q a.zip              Quiet mode
+unzip -qq a.zip             Quieter mode
+unzip -j a.zip              Extract without folders
+unzip -C a.zip FILE1        Match names ignoring case
+unzip -L a.zip              Lowercase uppercase-only names
+unzip -LL a.zip             Lowercase all names
+unzip -a a.zip              Convert text line endings
+unzip -aa a.zip             Treat all files as text
+unzip -b a.zip              Treat all files as binary
+unzip -p a.zip file1        Pipe file to stdout
+unzip -c a.zip file1        Print file with its name
+unzip -P "PASSWORD" a.zip   Extract with password
+unzip -X a.zip              Restore UID/GID
+unzip -K a.zip              Keep setuid/setgid/sticky bits
+unzip -D a.zip              Don't restore timestamps
+unzip -O CP874 a.zip        Decode Thai filenames
