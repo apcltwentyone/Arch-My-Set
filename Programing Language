@@ -1,39 +1,39 @@
-nvim main.c
-gcc main.c -o main
-clang main.c -o main
-./main
+nvim main.c                       Edit C source
+gcc main.c -o main                Compile with GCC
+clang main.c -o main              Compile with Clang
+./main                            Run program
 
-nvim main.cpp
-g++ main.cpp -o main
-clang++ main.cpp -o main
-./main
+nvim main.cpp                     Edit C++ source
+g++ main.cpp -o main              Compile with G++
+clang++ main.cpp -o main          Compile with Clang
+./main                            Run program
 
-nvim nvim.py
-python nvim.py
+nvim nvim.py                      Edit Python script
+python nvim.py                    Run script
 
-python -m venv .venv
-source .venv/bin/activate
-pip install requests
+python -m venv .venv              Create virtual environment
+source .venv/bin/activate         Activate environment
+pip install requests              Install requests package
 
-nvim main.asm
-nasm -f elf64 main.asm -o main.o
-ld main.o -o main
-./main
+nvim main.asm                     Edit assembly source
+nasm -f elf64 main.asm -o main.o  Assemble to object file
+ld main.o -o main                 Link object file
+./main                            Run program
 
-nvim main.rs
-rustc main.rs
-./main
+nvim main.rs                      Edit Rust source
+rustc main.rs                     Compile Rust
+./main                            Run program
 
-nvim main.go
-go run main.go
-go build main.go
-./main
+nvim main.go                      Edit Go source
+go run main.go                    Compile and run
+go build main.go                  Build executable
+./main                            Run program
 
-nvim Makefile
-make
+nvim Makefile                     Edit Makefile
+make                              Build with Make
 
-nvim CMakeLists.txt
-cmake -B build
-cmake --build build
+nvim CMakeLists.txt               Edit CMake config
+cmake -B build                    Configure build folder
+cmake --build build               Build project
 
-hexyl main
+hexyl main                        View file in hex
