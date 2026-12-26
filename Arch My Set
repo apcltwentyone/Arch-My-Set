@@ -269,78 +269,35 @@ static const Rule rules[] = {
 paru -S opencode-bin
 
 18.Vm
-paru -S qemu-full virt-manager dnsmasq edk2-ovmf swtpm busybox wget git base-devel bc libelf cpio python dmg2img
+paru -S --needed qemu-full virt-manager dnsmasq busybox wget git base-devel bc libelf cpio python
 sudo gpasswd -a $USER kvm
 sudo gpasswd -a $USER libvirt
 sudo systemctl enable --now libvirtd
+sudo virsh net-autostart default
+sudo virsh net-start default
 
-mkdir -p ~/vms/{debian,lfs,windows11,arch,slackware,nixos,guix,gentoo,exherbo}
+mkdir -p ~/vms/{debian,lfs}
 
 cd ~/vms/debian
 wget https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-13.8.0-amd64-netinst.iso
 qemu-img create -f qcow2 debian.qcow2 40G
-cd ..
 
 cd ~/vms/lfs
 wget https://geo.mirror.pkgbuild.com/iso/latest/archlinux-x86_64.iso
 qemu-img create -f qcow2 lfs.qcow2 40G
-cd ..
-
-cd ~/vms/windows11
-cp /usr/share/edk2/x64/OVMF_VARS.4m.fd ./OVMF_VARS.fd
-qemu-img create -f qcow2 windows11.qcow2 80G
-cd ..
-
-cd ~/vms/arch
-cp ../lfs/archlinux-x86_64.iso .
-qemu-img create -f qcow2 arch.qcow2 40G
-cd ..
-
-cd ~/vms/slackware
-wget https://mirrors.slackware.com/slackware/slackware-iso/slackware64-15.0-iso/slackware64-15.0-install-dvd.iso
-qemu-img create -f qcow2 slackware.qcow2 40G
-cd ..
-
-cd ~/vms/nixos
-wget https://channels.nixos.org/nixos-26.11/latest-nixos-minimal-x86_64-linux.iso
-qemu-img create -f qcow2 nixos.qcow2 40G
-cd ..
-
-cd ~/vms/guix
-wget https://ftp.gnu.org/gnu/guix/guix-system-install-1.5.0.x86_64-linux.iso
-qemu-img create -f qcow2 guix.qcow2 40G
-cd ..
-
-cd ~/vms/gentoo
-G=https://distfiles.gentoo.org/releases/amd64/autobuilds
-wget $G/$(wget -qO- $G/latest-install-amd64-minimal.txt | awk '/\.iso /{print $1}')
-qemu-img create -f qcow2 gentoo.qcow2 40G
-cd ..
-
-cd ~/vms/exherbo
-cp ../lfs/archlinux-x86_64.iso .
-qemu-img create -f qcow2 exherbo.qcow2 40G
-cd ..
-
-git clone --depth 1 --recursive https://github.com/kholia/OSX-KVM ~/vms/hackintosh
-cd ~/vms/hackintosh
-./fetch-macOS-v2.py
-dmg2img -i BaseSystem.dmg BaseSystem.img
-qemu-img create -f qcow2 mac_hdd_ng.img 128G
-cd ..
 
 git clone --depth 1 https://github.com/torvalds/linux ~/linux-src
 mkdir -p ~/ksec/kernel-build
 cd ~/linux-src
 make defconfig
-make menuconfig
+scripts/config -e DEBUG_INFO_DWARF5 -e GDB_SCRIPTS
+make olddefconfig
 make -j$(nproc) bzImage
 cp arch/x86/boot/bzImage ~/ksec/kernel-build/
 
 cd ~/ksec/kernel-build
 mkdir -p rootfs/{bin,sbin,etc,proc,sys,dev,tmp}
 cd rootfs
-file /usr/bin/busybox
 cp /usr/bin/busybox bin/
 for cmd in sh ls cat mount ps id echo dmesg; do ln -s busybox bin/$cmd; done
 cat > init << 'EOF'
