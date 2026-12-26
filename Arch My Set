@@ -87,7 +87,7 @@ makepkg -si
 
 4.Driver
 paru -Syu
-paru -S mesa mesa-utils nvidia-open nvidia-utils cuda
+paru -S mesa mesa-utils
 
 5.Explorer
 paru -S nnn tar zip unzip p7zip
@@ -106,6 +106,12 @@ paru -S v4l-utils ffmpeg
 8.Audio
 paru -S pipewire pipewire-alsa pipewire-pulse pipewire-jack wireplumber
 systemctl --user enable --now pipewire pipewire-pulse wireplumber
+cd dwm && sudo nvim config.h
+static const char *volup[]   = { "wpctl", "set-volume", "-l", "1.0", "@DEFAULT_AUDIO_SINK@", "5%+", NULL };
+static const char *voldown[] = { "wpctl", "set-volume", "@DEFAULT_AUDIO_SINK@", "5%-", NULL };
+{ Mod4Mask, XK_z, spawn, {.v = voldown } },
+{ Mod4Mask, XK_x, spawn, {.v = volup } },
+sudo make clean install
 
 9.Bluetooth
 paru -S bluez bluez-utils
@@ -136,6 +142,9 @@ GRUB_CMDLINE_LINUX_DEFAULT="loglevel=3 quiet lsm=landlock,lockdown,yama,integrit
 sudo grub-mkconfig -o /boot/grub/grub.cfg
 
 12.Plugin
+paru -S --needed neovim git clang pyright tree-sitter-cli ripgrep fd tinyxxd xclip
+~/venvs/pwn/bin/pip install debugpy
+
 mkdir -p ~/.config/nvim
 cat > ~/.config/nvim/init.lua <<'EOF'
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
@@ -153,23 +162,18 @@ vim.opt.tabstop = 4
 vim.opt.termguicolors = true
 vim.opt.clipboard = "unnamedplus"
 require("lazy").setup({
-  { "nvim-lua/plenary.nvim" },
-  { "nvim-telescope/telescope.nvim" },
-  { "nvim-treesitter/nvim-treesitter", build = ":TSUpdate",
-    opts = { ensure_installed = { "c", "cpp", "python", "rust", "go", "asm", "lua" } } },
-  { "nvim-lualine/lualine.nvim", opts = {} },
-  { "lewis6991/gitsigns.nvim", opts = {} },
-  { "folke/which-key.nvim", opts = {} },
+  { "nvim-telescope/telescope.nvim", dependencies = { "nvim-lua/plenary.nvim" } },
+  { "nvim-treesitter/nvim-treesitter", branch = "main", lazy = false, build = ":TSUpdate",
+    config = function()
+      require("nvim-treesitter").install({ "c", "python", "asm", "nasm" })
+      vim.api.nvim_create_autocmd("FileType", { callback = function() pcall(vim.treesitter.start) end })
+    end },
   { "folke/tokyonight.nvim", config = function() vim.cmd.colorscheme("tokyonight") end },
   { "windwp/nvim-autopairs", event = "InsertEnter", opts = {} },
-  { "williamboman/mason.nvim", opts = {} },
-  { "williamboman/mason-lspconfig.nvim",
-    opts = { ensure_installed = { "pyright", "clangd", "rust_analyzer", "asm_lsp", "lua_ls", "gopls" } } },
   { "neovim/nvim-lspconfig" },
   { "saghen/blink.cmp", version = "*", opts = { keymap = { preset = "default" } } },
   { "mfussenegger/nvim-dap" },
   { "mfussenegger/nvim-dap-python" },
-  { "leoluz/nvim-dap-go" },
   { "rcarriga/nvim-dap-ui", dependencies = { "nvim-neotest/nvim-nio" },
     config = function()
       local dap, dapui = require("dap"), require("dapui")
@@ -177,21 +181,17 @@ require("lazy").setup({
       dap.listeners.after.event_initialized["dapui"] = function() dapui.open() end
       dap.listeners.before.event_terminated["dapui"] = function() dapui.close() end
       dap.adapters.gdb = { type = "executable", command = "gdb", args = { "--interpreter=dap" } }
-      for _, ft in ipairs({ "c", "cpp", "rust", "asm" }) do
+      for _, ft in ipairs({ "c", "asm", "nasm" }) do
         dap.configurations[ft] = { {
           name = "Launch", type = "gdb", request = "launch",
           program = function() return vim.fn.input("Binary: ", vim.fn.getcwd() .. "/", "file") end,
           cwd = "${workspaceFolder}",
         } }
       end
-      require("dap-python").setup("~/venvs/pwn/bin/python")
-      require("dap-go").setup()
+      require("dap-python").setup(vim.fn.expand("~/venvs/pwn/bin/python"))
     end },
-  { "RaafatTurki/hex.nvim", opts = {} },
-  { "akinsho/toggleterm.nvim", opts = { open_mapping = [[<C-\>]], direction = "float" } },
-  { "shirk/vim-gas" },
 })
-vim.lsp.enable({ "pyright", "clangd", "rust_analyzer", "asm_lsp", "lua_ls", "gopls" })
+vim.lsp.enable({ "clangd", "pyright" })
 local map = vim.keymap.set
 map("n", "<leader>ff", "<cmd>Telescope find_files<cr>")
 map("n", "<leader>fg", "<cmd>Telescope live_grep<cr>")
@@ -203,10 +203,7 @@ map("n", "<F11>", function() require("dap").step_into() end)
 map("n", "<leader>x", "<cmd>%!xxd<cr>")
 map("n", "<leader>X", "<cmd>%!xxd -r<cr>")
 map("n", "<leader>r", "<cmd>!~/venvs/pwn/bin/python %<cr>")
-map("n", "<leader>gd", function()
-  vim.cmd("ToggleTerm direction=float")
-  vim.cmd("startinsert")
-end)
+map("n", "<leader>t", "<cmd>split | terminal<cr>")
 map("n", "K", vim.lsp.buf.hover)
 map("n", "gd", vim.lsp.buf.definition)
 map("n", "<leader>rn", vim.lsp.buf.rename)
@@ -230,9 +227,22 @@ sudo reboot
 
 14.Bightness
 paru -S brightnessctl
+cd dwm && sudo nvim config.h
+static const char *briup[]   = { "brightnessctl", "set", "5%+", NULL };
+static const char *bridown[] = { "brightnessctl", "-n", "set", "5%-", NULL };
+{ Mod1Mask, XK_z, spawn, {.v = bridown } },
+{ Mod1Mask, XK_x, spawn, {.v = briup } },
+sudo make clean install
 
 15.Flash Drive
 paru -S exfatprogs ntfs-3g dosfstools
+
+16.Lock Screen
+paru -S slock
+cd dwm && sudo nvim config.h
+static const char *lockcmd[] = { "slock", NULL };
+{ Mod4Mask|ShiftMask, XK_l, spawn, {.v = lockcmd } },
+sudo make clean install
 
 16.Browser
 paru -S firefox tridactyl-native-bin
