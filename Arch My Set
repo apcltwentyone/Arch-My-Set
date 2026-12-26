@@ -269,18 +269,10 @@ static const Rule rules[] = {
 paru -S opencode-bin
 
 18.Vm
-paru -S --needed qemu-full virt-manager dnsmasq busybox wget git base-devel bc libelf cpio python
+paru -S --needed qemu-full busybox wget git base-devel bc libelf cpio python
 sudo gpasswd -a $USER kvm
-sudo gpasswd -a $USER libvirt
-sudo systemctl enable --now libvirtd
-sudo virsh net-autostart default
-sudo virsh net-start default
 
-mkdir -p ~/vms/{debian,lfs}
-
-cd ~/vms/debian
-wget https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-13.8.0-amd64-netinst.iso
-qemu-img create -f qcow2 debian.qcow2 40G
+mkdir -p ~/vms/lfs
 
 cd ~/vms/lfs
 wget https://geo.mirror.pkgbuild.com/iso/latest/archlinux-x86_64.iso
@@ -309,7 +301,6 @@ exec /bin/sh
 EOF
 chmod +x init
 find . | cpio -o -H newc | gzip > ../initramfs.cpio.gz
-cd ..
 
 19.Programing Language
 paru -Syu --needed gcc clang make cmake python python-pip nasm rustup go hexyl && rustup default stable
