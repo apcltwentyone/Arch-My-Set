@@ -6,38 +6,5 @@ cd ~/vms/lfs
 qemu-system-x86_64 -enable-kvm -cpu host -m 4G -smp 4 -cdrom archlinux-x86_64.iso -drive file=lfs.qcow2,if=virtio -boot d
 qemu-system-x86_64 -enable-kvm -cpu host -m 4G -smp 4 -drive file=lfs.qcow2,if=virtio
 
-cd ~/vms/arch
-qemu-system-x86_64 -enable-kvm -cpu host -m 4G -smp 4 -cdrom archlinux-x86_64.iso -drive file=arch.qcow2,if=virtio -boot d
-qemu-system-x86_64 -enable-kvm -cpu host -m 4G -smp 4 -drive file=arch.qcow2,if=virtio
-
-cd ~/vms/slackware
-qemu-system-x86_64 -enable-kvm -cpu host -m 4G -smp 4 -cdrom slackware64-15.0-install-dvd.iso -drive file=slackware.qcow2,if=virtio -boot d
-qemu-system-x86_64 -enable-kvm -cpu host -m 4G -smp 4 -drive file=slackware.qcow2,if=virtio
-
-cd ~/vms/nixos
-qemu-system-x86_64 -enable-kvm -cpu host -m 4G -smp 4 -cdrom latest-nixos-minimal-x86_64-linux.iso -drive file=nixos.qcow2,if=virtio -boot d
-qemu-system-x86_64 -enable-kvm -cpu host -m 4G -smp 4 -drive file=nixos.qcow2,if=virtio
-
-cd ~/vms/guix
-qemu-system-x86_64 -enable-kvm -cpu host -m 4G -smp 4 -cdrom guix-system-install-1.5.0.x86_64-linux.iso -drive file=guix.qcow2,if=virtio -boot d
-qemu-system-x86_64 -enable-kvm -cpu host -m 4G -smp 4 -drive file=guix.qcow2,if=virtio
-
-cd ~/vms/gentoo
-qemu-system-x86_64 -enable-kvm -cpu host -m 4G -smp 4 -cdrom install-amd64-minimal-*.iso -drive file=gentoo.qcow2,if=virtio -boot d
-qemu-system-x86_64 -enable-kvm -cpu host -m 4G -smp 4 -drive file=gentoo.qcow2,if=virtio
-
-cd ~/vms/exherbo
-qemu-system-x86_64 -enable-kvm -cpu host -m 4G -smp 4 -cdrom archlinux-x86_64.iso -drive file=exherbo.qcow2,if=virtio -boot d
-qemu-system-x86_64 -enable-kvm -cpu host -m 4G -smp 4 -drive file=exherbo.qcow2,if=virtio
-
-cd ~/vms/hackintosh
-echo 1 | sudo tee /sys/module/kvm/parameters/ignore_msrs
-./OpenCore-Boot.sh
-
-cd ~/vms/windows11
-mkdir -p tpm
-swtpm socket --tpmstate dir=$HOME/vms/windows11/tpm --ctrl type=unixio,path=/tmp/swtpm-sock --tpm2 --daemon --terminate
-qemu-system-x86_64 -enable-kvm -machine q35,smm=on -m 8G -smp 4 -drive if=pflash,format=raw,readonly=on,file=/usr/share/edk2/x64/OVMF_CODE.secboot.4m.fd -drive if=pflash,format=raw,file=./OVMF_VARS.fd -tpmdev emulator,id=tpm0,chardev=chrtpm -chardev socket,id=chrtpm,path=/tmp/swtpm-sock -device tpm-tis,tpmdev=tpm0 -drive file=windows11.qcow2,if=ide -cpu host,hv_relaxed,hv_spinlocks=0x1fff,hv_vapic,hv_time
-
 cd ~/ksec/kernel-build
-qemu-system-x86_64 -enable-kvm -m 2G -kernel bzImage -initrd initramfs.cpio.gz -append "console=ttyS0 nokaslr nosmep nosmap mitigations=off" -nographic -s -S
+qemu-system-x86_64 -enable-kvm -cpu host -m 2G -kernel bzImage -initrd initramfs.cpio.gz -append "console=ttyS0 nokaslr" -nographic -s
