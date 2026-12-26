@@ -296,23 +296,17 @@ find . | cpio -o -H newc | gzip > ../initramfs.cpio.gz
 cd ..
 
 19.Programing Language
-paru -Syu --needed gcc clang make cmake python python-pip nasm rustup go hexyl && rustup default stable
+paru -Syu --needed gcc make python python-pip nasm
+sudo sed -i '/^#\[multilib\]/,/^#Include/s/^#//' /etc/pacman.conf
+paru -Syu --needed lib32-glibc lib32-gcc-libs
 
 20.Sec Tools
-#!/usr/bin/env bash
-set -e
-paru -Syu --needed \
-  gdb gef lldb rr valgrind perf edb-debugger \
-  radare2 ghidra imhex binwalk patchelf checksec yara \
-  qemu-user pwninit one_gadget ropper capstone keystone python-pipx \
-  afl++ honggfuzz syzkaller \
-  linux-headers bc kmod libelf pahole cpio perl xz sparse coccinelle crash \
-  strace ltrace bpftrace bcc-tools socat openbsd-netcat
-[ -d ~/pwndbg ] || git clone https://github.com/pwndbg/pwndbg ~/pwndbg
+paru -Syu --needed gdb ghidra patchelf checksec pwninit one_gadget qemu-full busybox bc libelf pahole cpio strace ltrace socat
+git clone https://github.com/pwndbg/pwndbg ~/pwndbg
 (cd ~/pwndbg && ./setup.sh)
 python -m venv ~/venvs/pwn
-~/venvs/pwn/bin/pip install pwntools ROPGadget angr capstone keystone-engine unicorn
-add() { grep -qxF "$1" ~/.bashrc || echo "$1" >> ~/.bashrc; }
-add "alias gdb-gef='gdb -nx -ex \"source /usr/share/gef/gef.py\"'"
-add "alias gdb-pwndbg='gdb -nx -ex \"source ~/pwndbg/gdbinit.py\"'"
-add "alias pwnpy='~/venvs/pwn/bin/python'"
+~/venvs/pwn/bin/pip install pwntools ROPGadget
+cat >> ~/.bashrc <<'EOF'
+alias gdb-pwndbg='gdb -nx -ex "source ~/pwndbg/gdbinit.py"'
+alias pwnpy='~/venvs/pwn/bin/python'
+EOF
