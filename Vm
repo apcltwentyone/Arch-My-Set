@@ -1,7 +1,3 @@
-cd ~/vms/lfs
-qemu-system-x86_64 -enable-kvm -cpu host -m 4G -smp 4 -cdrom archlinux-x86_64.iso -drive file=lfs.qcow2,if=virtio -boot d
-qemu-system-x86_64 -enable-kvm -cpu host -m 4G -smp 4 -drive file=lfs.qcow2,if=virtio
-
 cd ~/ksec/kernel-build
 gcc -static -O0 exploit.c -o rootfs/exploit
 (cd rootfs && find . | cpio -o -H newc | gzip > ../initramfs.cpio.gz)
