@@ -271,13 +271,6 @@ paru -S opencode-bin
 18.Vm
 paru -S --needed qemu-full busybox wget git base-devel bc libelf cpio python
 sudo gpasswd -a $USER kvm
-
-mkdir -p ~/vms/lfs
-
-cd ~/vms/lfs
-wget https://geo.mirror.pkgbuild.com/iso/latest/archlinux-x86_64.iso
-qemu-img create -f qcow2 lfs.qcow2 40G
-
 git clone --depth 1 https://github.com/torvalds/linux ~/linux-src
 mkdir -p ~/ksec/kernel-build
 cd ~/linux-src
@@ -286,7 +279,6 @@ scripts/config -e DEBUG_INFO_DWARF5 -e GDB_SCRIPTS
 make olddefconfig
 make -j$(nproc) bzImage
 cp arch/x86/boot/bzImage ~/ksec/kernel-build/
-
 cd ~/ksec/kernel-build
 mkdir -p rootfs/{bin,sbin,etc,proc,sys,dev,tmp}
 cd rootfs
@@ -301,6 +293,7 @@ exec /bin/sh
 EOF
 chmod +x init
 find . | cpio -o -H newc | gzip > ../initramfs.cpio.gz
+cd ..
 
 19.Programing Language
 paru -Syu --needed gcc clang make cmake python python-pip nasm rustup go hexyl && rustup default stable
