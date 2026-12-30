@@ -430,5 +430,5 @@ paru -S --needed ltrace
 paru -S --needed socat
 paru -S --needed seccomp-tools
 paru -S --needed unicorn
-paru -S --needed qiling
-git clone https://github.com/io12/pwninit-glibc-all-in-one ~/glibc-all-in-one
+pip install --break-system-packages qiling
+git clone https://github.com/matrix1001/glibc-all-in-one ~/glibc-all-in-one
