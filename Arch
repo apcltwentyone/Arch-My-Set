@@ -106,6 +106,41 @@ sudo make clean install
 7.Video
 paru -S v4l-utils ffmpeg
 mkdir -p ~/Videos
+cd dwm && sudo nvim config.h
+static const char *screenrec[] = {
+    "st", "-e", "sh", "-c",
+    "mkdir -p ~/Videos; "
+    "OUT=\"$HOME/Videos/screen_$(date +%Y%m%d_%H%M%S).mp4\"; "
+    "RES=$(xrandr | awk '/\\*/ {print $1; exit}'); "
+    "ffmpeg -f x11grab -framerate 30 "
+    "-video_size \"$RES\" -i \"$DISPLAY\" "
+    "-c:v libx264 -preset ultrafast "
+    "-crf 23 -pix_fmt yuv420p "
+    "-movflags +faststart \"$OUT\"",
+    NULL
+};
+static const char *webcamcmd[] = {
+    "st", "-e", "sh", "-c",
+    "mkdir -p ~/Videos; "
+    "OUT=\"$HOME/Videos/webcam_$(date +%Y%m%d_%H%M%S).mp4\"; "
+    "ffmpeg -f v4l2 -framerate 10 -video_size 1280x720 "
+    "-i /dev/video0 "
+    "-filter_complex \"[0:v]split=2[rec][live]\" "
+    "-map \"[rec]\" "
+    "-c:v libx264 -preset ultrafast -tune zerolatency "
+    "-pix_fmt yuv420p -movflags +faststart \"$OUT\" "
+    "-map \"[live]\" -an "
+    "-c:v rawvideo -pix_fmt yuv420p -f nut pipe:1 "
+    "| ffplay -fflags nobuffer -flags low_delay "
+    "-framedrop -f nut pipe:0",
+    NULL
+};
+
+{ MODKEY|ShiftMask, XK_r, spawn,
+  {.v = screenrec } },
+{ MODKEY|ShiftMask, XK_v, spawn,
+  {.v = webcamcmd } },
+sudo make clean install
 
 8.Audio
 paru -S pipewire pipewire-alsa pipewire-pulse pipewire-jack wireplumber
