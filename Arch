@@ -339,34 +339,52 @@ static const Rule rules[] = {
 paru -S opencode-bin
 
 19.Vm
-paru -S --needed bc pahole libelf openssl ncurses flex bison linux-headers qemu-base qemu-user qemu-user-static busybox cpio git wget virtme-ng
+```bash
+paru -S --needed base-devel bc pahole libelf openssl ncurses flex bison linux-headers qemu-base qemu-user qemu-user-static busybox cpio git wget virtme-ng gdb
 sudo gpasswd -a $USER kvm
+
+mkdir -p ~/src
 mkdir -p ~/vms/busybox/initramfs/{bin,sbin,usr/bin,usr/sbin,proc,sys,dev,mnt/shared}
 mkdir -p ~/vms/busybox/shared
 mkdir -p ~/pwn
+
 cd ~/vms/busybox
 cp /usr/bin/busybox initramfs/bin/
+
 git clone https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git ~/src/linux
 cd ~/src/linux
+
 make defconfig
 scripts/config --enable CONFIG_DEBUG_INFO
-scripts/config --enable CONFIG_DEBUG_INFO_DWARF4
 scripts/config --enable CONFIG_GDB_SCRIPTS
 scripts/config --enable CONFIG_FRAME_POINTER
-make -j$(nproc)
+scripts/config --enable CONFIG_BLK_DEV_INITRD
+scripts/config --enable CONFIG_DEVTMPFS
+scripts/config --enable CONFIG_PROC_FS
+scripts/config --enable CONFIG_SYSFS
+scripts/config --enable CONFIG_NET_9P
+scripts/config --enable CONFIG_NET_9P_VIRTIO
+scripts/config --enable CONFIG_9P_FS
+scripts/config --enable CONFIG_VIRTIO_PCI
+make olddefconfig
+make -j"$(nproc)"
+
 git clone https://github.com/strace/strace ~/src/strace
 cd ~/src/strace
 ./bootstrap
 ./configure --enable-static LDFLAGS=-static
-make -j$(nproc)
+make -j"$(nproc)"
 cp src/strace ~/vms/busybox/initramfs/bin/
-git clone https://github.com/strace/ltrace ~/src/ltrace
+
+git clone https://github.com/dkogan/ltrace.git ~/src/ltrace
 cd ~/src/ltrace
 ./autogen.sh
 ./configure --enable-static LDFLAGS=-static
-make -j$(nproc)
+make -j"$(nproc)"
 cp ltrace ~/vms/busybox/initramfs/bin/
+
 cd ~/vms/busybox
+
 cat > initramfs/init << 'EOF'
 #!/bin/busybox sh
 /bin/busybox --install -s
@@ -379,26 +397,11 @@ chmod +x /mnt/shared/exploit 2>/dev/null
 chmod +x /bin/strace /bin/ltrace 2>/dev/null
 exec setsid cttyhack sh
 EOF
+
 chmod +x initramfs/init
-(cd initramfs && find . | cpio -o -H newc | gzip) > initramfs.cpio.gz
 
-cd ~/vms/busybox
-[ -f exploit.c ] && gcc -static -o initramfs/exploit exploit.c
-(cd initramfs && find . | cpio -o -H newc | gzip) > initramfs.cpio.gz
-KERNEL=~/src/linux/arch/x86/boot/bzImage
-qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 1G \
-  -kernel "$KERNEL" \
-  -initrd initramfs.cpio.gz \
-  -append "console=ttyS0 nokaslr panic=1 oops=panic" \
-  -nographic \
-  -no-reboot \
-  -virtfs local,path=~/vms/busybox/shared,mount_tag=host0,security_model=none \
-  -monitor telnet:127.0.0.1:55555,server,nowait \
-  -s
-gdb ~/src/linux/vmlinux -ex "target remote :1234"
-gdbserver :1234 ./binary
+(cd initramfs && find . -print0 | cpio --null -o -H newc | gzip -9) > initramfs.cpio.gz
 
-qemu-arm -g 1234 ./binary
 20.Programing Language
 sudo sed -i '/^#\[multilib\]/,/^#Include/s/^#//' /etc/pacman.conf
 paru -Syu
@@ -413,40 +416,6 @@ paru -S --needed go
 paru -S --needed lib32-glibc
 paru -S --needed lib32-gcc-libs
 pip install --break-system-packages requests pycryptodome
-
-gcc -o prog prog.c
-./prog
-
-gcc -static -o prog prog.c
-
-gcc -m32 -o prog prog.c
-
-clang -o prog prog.c
-
-clang++ -o prog prog.cpp
-
-clang -fsanitize=address -g -o prog prog.c
-
-python prog.py
-
-~/venvs/pwn/bin/python prog.py
-
-nasm -f elf64 prog.asm -o prog.o
-ld prog.o -o prog
-./prog
-
-nasm -f elf32 prog.asm -o prog.o
-ld -m elf_i386 prog.o -o prog
-
-rustc prog.rs -o prog
-./prog
-
-cargo build --release
-
-go build -o prog prog.go
-./prog
-
-go run prog.go
 
 21.Sec Tools
 paru -S --needed gdb
