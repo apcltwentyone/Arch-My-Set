@@ -105,6 +105,7 @@ sudo make clean install
 
 7.Video
 paru -S v4l-utils ffmpeg
+mkdir -p ~/Videos
 
 8.Audio
 paru -S pipewire pipewire-alsa pipewire-pulse pipewire-jack wireplumber
