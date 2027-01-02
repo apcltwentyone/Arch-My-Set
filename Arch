@@ -157,10 +157,13 @@ paru -S bluez bluez-utils
 sudo systemctl enable --now bluetooth
 
 10.Battery
-paru -S power-profiles-daemon
-sudo systemctl enable --now power-profiles-daemon
-sudo pacman -S python-gobject
-powerprofilesctl set power-saver
+sudo pacman -S tlp
+sudo systemctl enable --now tlp
+sudo systemctl mask systemd-rfkill.service systemd-rfkill.socket
+sudo tlp-stat -s
+
+sudo pacman -S thermald
+sudo systemctl enable --now thermald
 
 11.Security
 paru -S ufw
