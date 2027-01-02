@@ -23,7 +23,7 @@ mount /dev/mapper/cryptroot /mnt
 mkdir -p /mnt/boot
 mount /dev/nvme0n1p1 /mnt/boot
 swapon /dev/nvme0n1p2
-pacstrap -K /mnt base linux linux-firmware neovim sudo networkmanager grub efibootmgr amd-ucode tmux man-db man-pages
+pacstrap -K /mnt base linux linux-firmware neovim sudo networkmanager grub efibootmgr amd-ucode tmux man-db man-pages less
 genfstab -U /mnt >> /mnt/etc/fstab
 arch-chroot /mnt
 ln -sf /usr/share/zoneinfo/Asia/Bangkok /etc/localtime
