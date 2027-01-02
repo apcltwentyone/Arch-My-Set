@@ -342,7 +342,6 @@ static const Rule rules[] = {
 paru -S opencode-bin
 
 19.Vm
-```bash
 paru -S --needed base-devel bc pahole libelf openssl ncurses flex bison linux-headers qemu-base qemu-user qemu-user-static busybox cpio git wget virtme-ng gdb
 sudo gpasswd -a $USER kvm
 
