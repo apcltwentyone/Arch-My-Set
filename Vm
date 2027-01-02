@@ -1,0 +1,23 @@
+1.Boot Test
+qemu-system-x86_64 \
+  -kernel ~/src/linux/arch/x86/boot/bzImage \
+  -initrd ~/vms/busybox/initramfs.cpio.gz \
+  -append "console=ttyS0 nokaslr" \
+  -nographic \
+  -enable-kvm -cpu host -smp 2 -m 1G \
+  -virtfs local,path=~/vms/busybox/shared,mount_tag=host0,security_model=none
+Ctrl+A then X to exit
+
+2.Debug
+qemu-system-x86_64 \
+  -kernel ~/src/linux/arch/x86/boot/bzImage \
+  -initrd ~/vms/busybox/initramfs.cpio.gz \
+  -append "console=ttyS0 nokaslr" \
+  -nographic \
+  -enable-kvm -cpu host -smp 1 -m 1G \
+  -s -S \
+  -virtfs local,path=~/vms/busybox/shared,mount_tag=host0,security_model=none
+gdb ~/src/linux/vmlinux
+target remote :1234
+hbreak start_kernel
+continue
